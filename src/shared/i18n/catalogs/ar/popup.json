@@ -91,5 +91,7 @@
   "builtin.visionNote": "علامات +18 والنص نشطة الآن — فعّل الذكاء الاصطناعي الذكي البصري في لوحة التحكم لفحص الصور المصغّرة وإطارات المشاهدة أيضًا.",
   "footer.advancedMode": "الوضع المتقدم",
   "footer.githubTitle": "فتح مستودع Picalu على GitHub",
-  "footer.issuesTitle": "الإبلاغ عن خطأ في GitHub Issues"
+  "footer.issuesTitle": "الإبلاغ عن خطأ في GitHub Issues",
+  "threshold.hintBroader": "أوسع (مطابقات أكثر)",
+  "threshold.hintStricter": "أكثر صرامة (مطابقات أقل)"
 }

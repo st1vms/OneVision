@@ -234,6 +234,100 @@ describe('Built-in Rules Registry & Hide NSFW Content Scoring', () => {
     expect(frameHit?.matchedExcerpt).toBe('Explicit nudity');
   });
 
+  it('prevents uncorroborated NSFW semantic false positives in Description, Tags, and Captions while still catching corroborated or explicit content', () => {
+    const nsfwRule = createNsfwBuiltInRule();
+    const goreVec = new Float32Array([1, 0, 0, 0]);
+    const cleanVec = new Float32Array([0, 1, 0, 0]);
+    const bundle: RuleEmbeddingBundle = {
+      textVectors: [goreVec],
+      visualVectors: [goreVec],
+      visualPromptLabels: ['Graphic gore / violence'],
+    };
+    const map = new Map<string, RuleEmbeddingBundle>([[NSFW_RULE_ID, bundle]]);
+
+    // 1. Clean talk video whose description embedding spikes against "graphic gore"
+    //    must NOT trigger Hide NSFW Content when Title/Thumbnail are unrelated.
+    const cleanTalkDesc = evaluateRulesHybrid({
+      videoId: 'talk0000001',
+      surface: 'feed',
+      ruleSetHash: 'h1',
+      combinedText: 'THE CONNECTION BETWEEN INFLUENCE, CHARACTER AND WEALTH — Speaker',
+      titleText: 'THE CONNECTION BETWEEN INFLUENCE, CHARACTER AND WEALTH',
+      channelText: 'Speaker',
+      descriptionLines: ['A thoughtful conversation about leadership and integrity.'],
+      tags: ['leadership', 'character', 'wealth'],
+      rules: [nsfwRule],
+      textEmbedding: cleanVec,
+      descriptionEmbedding: goreVec,
+      tagsEmbedding: goreVec,
+      imageEmbedding: cleanVec,
+      ruleEmbeddingsMap: map,
+      inferenceMs: 2,
+      fromCache: false,
+    });
+    expect(cleanTalkDesc.topFilter).toBeNull();
+
+    // 2. Uncorroborated single-chunk semantic caption spike on clean talk video stays below 0.75
+    const cleanTalkCaption = evaluateRulesHybrid({
+      videoId: 'talk0000002',
+      surface: 'feed',
+      ruleSetHash: 'h1',
+      combinedText: 'THE CONNECTION BETWEEN INFLUENCE, CHARACTER AND WEALTH — Speaker',
+      titleText: 'THE CONNECTION BETWEEN INFLUENCE, CHARACTER AND WEALTH',
+      channelText: 'Speaker',
+      captionSegments: [
+        { startSec: 0, text: 'Welcome everyone to today’s discussion.' },
+        { startSec: 25, text: 'We are talking about character and influence.' },
+        { startSec: 50, text: 'Thank you for listening to this episode.' },
+      ],
+      captionEmbeddings: [goreVec, cleanVec, cleanVec],
+      rules: [nsfwRule],
+      textEmbedding: cleanVec,
+      imageEmbedding: cleanVec,
+      ruleEmbeddingsMap: map,
+      inferenceMs: 2,
+      fromCache: false,
+    });
+    expect(cleanTalkCaption.topFilter).toBeNull();
+
+    // 3. Corroborated NSFW description + visual/title match STILL triggers Hide NSFW Content
+    const corroboratedNsfw = evaluateRulesHybrid({
+      videoId: 'nsfw0000001',
+      surface: 'feed',
+      ruleSetHash: 'h1',
+      combinedText: 'Uncut Scene — Channel',
+      titleText: 'Uncut Scene',
+      channelText: 'Channel',
+      descriptionLines: ['Explicit scene description.'],
+      rules: [nsfwRule],
+      textEmbedding: goreVec,
+      descriptionEmbedding: goreVec,
+      imageEmbedding: goreVec,
+      ruleEmbeddingsMap: map,
+      inferenceMs: 2,
+      fromCache: false,
+    });
+    expect(corroboratedNsfw.topFilter?.ruleId).toBe(NSFW_RULE_ID);
+
+    // 4. Explicit deterministic NSFW marker in description STILL hides cleanly
+    const explicitDescNsfw = evaluateRulesHybrid({
+      videoId: 'nsfw0000002',
+      surface: 'feed',
+      ruleSetHash: 'h1',
+      combinedText: 'Late Night Clip — Channel',
+      titleText: 'Late Night Clip',
+      channelText: 'Channel',
+      descriptionLines: ['Warning: graphic gore and 18+ content ahead'],
+      rules: [nsfwRule],
+      textEmbedding: cleanVec,
+      descriptionEmbedding: goreVec,
+      ruleEmbeddingsMap: map,
+      inferenceMs: 2,
+      fromCache: false,
+    });
+    expect(explicitDescNsfw.topFilter?.ruleId).toBe(NSFW_RULE_ID);
+  });
+
   it('extracts isAgeRestricted cleanly in parseYouTubeWatchHtml from isFamilySafe and meta tags', () => {
     const restrictedHtml = `
       <html><head><meta itemprop="isFamilyFriendly" content="true"></head><body>

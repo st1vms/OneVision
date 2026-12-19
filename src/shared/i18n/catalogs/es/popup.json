@@ -91,5 +91,7 @@
   "builtin.visionNote": "Señales +18 y texto activos ahora — activa la IA visual inteligente en el Panel para analizar también miniaturas y fotogramas en Reproducción.",
   "footer.advancedMode": "Modo avanzado",
   "footer.githubTitle": "Abrir el repositorio de Picalu en GitHub",
-  "footer.issuesTitle": "Informar de un error en GitHub Issues"
+  "footer.issuesTitle": "Informar de un error en GitHub Issues",
+  "threshold.hintBroader": "Más amplio (más coincidencias)",
+  "threshold.hintStricter": "Más estricto (menos coincidencias)"
 }

@@ -343,7 +343,7 @@
   "logs.stats.cacheHitRate": "快取命中率",
   "logs.stats.avgLatency": "平均延遲",
   "logs.diag.title": "診斷日誌與匯出",
-  "logs.diag.recording": "記錄中 · {count} 筆事件",
+  "logs.diag.recording": "記錄中 · {count} / {max} 筆事件",
   "logs.diag.paused": "已暫停",
   "logs.diag.desc": "於本裝置本機端記錄 AI 模型設定、WebGPU/WASM 狀態、第 1/2 階段中繼資料與關鍵畫格評分、YouTube 分類、字幕/畫格檢查、DOM 事件與錯誤，方便您匯出結構化的疑難排解封包。",
   "logs.diag.toggleTitle": "切換本機診斷日誌記錄",
@@ -401,5 +401,6 @@
   "logs.activity.colMatchedBy": "比對依據",
   "logs.activity.colScore": "分數",
   "logs.activity.extraRulesTitle": "此類型共有 {count} 項規則符合此影片",
-  "logs.activity.extraRulesMore": "另有 +{count} 項"
+  "logs.activity.extraRulesMore": "另有 +{count} 項",
+  "rules.editor.thresholdHint": "較低 % 擷取更多相關影片 · 較高 % 要求更嚴格符合（96%+ 僅限精確詞）。"
 }

@@ -91,5 +91,7 @@
   "builtin.visionNote": "סימוני 18+ וטקסט פעילים כעת — הפעילו AI חכם חזותי בלוח הבקרה כדי לסרוק גם תמונות ממוזערות ופריימי צפייה.",
   "footer.advancedMode": "מצב מתקדם",
   "footer.githubTitle": "פתיחת מאגר Picalu ב-GitHub",
-  "footer.issuesTitle": "דיווח על באג ב-GitHub Issues"
+  "footer.issuesTitle": "דיווח על באג ב-GitHub Issues",
+  "threshold.hintBroader": "רחב יותר (יותר התאמות)",
+  "threshold.hintStricter": "קפדני יותר (פחות התאמות)"
 }

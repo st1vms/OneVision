@@ -91,5 +91,7 @@
   "builtin.visionNote": "Прапорці 18+ і текст уже активні — увімкніть візуальний Розумний ШІ в Панелі керування, щоб перевіряти також мініатюри та кадри перегляду.",
   "footer.advancedMode": "Розширений режим",
   "footer.githubTitle": "Відкрити репозиторій Picalu на GitHub",
-  "footer.issuesTitle": "Повідомити про помилку на GitHub Issues"
+  "footer.issuesTitle": "Повідомити про помилку на GitHub Issues",
+  "threshold.hintBroader": "Ширше (більше збігів)",
+  "threshold.hintStricter": "Суворіше (менше збігів)"
 }

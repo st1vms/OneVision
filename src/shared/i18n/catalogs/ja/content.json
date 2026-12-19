@@ -61,5 +61,6 @@
   "watch.pausedBy": "ルールにより一時停止: {ruleName}",
   "watch.reasonFormat": "{heading} · {modality}（信頼度 {pct}%）",
   "watch.reasonPrefix": "理由: {excerpt}",
-  "watch.continue": "視聴を続ける（再読み込みまで非表示を解除）"
+  "watch.continue": "視聴を続ける（再読み込みまで非表示を解除）",
+  "mask.revealedBadge": "表示中"
 }

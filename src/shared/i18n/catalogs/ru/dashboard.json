@@ -343,7 +343,7 @@
   "logs.stats.cacheHitRate": "Попаданий в кэш",
   "logs.stats.avgLatency": "Средняя задержка",
   "logs.diag.title": "Диагностический журнал и экспорт",
-  "logs.diag.recording": "Запись · событий: {count}",
+  "logs.diag.recording": "Запись · событий: {count} / {max}",
   "logs.diag.paused": "На паузе",
   "logs.diag.desc": "Локально записывает настройку ИИ-моделей, статус WebGPU/WASM, оценки метаданных и кадров (проходы 1/2), категории YouTube, проверки субтитров/кадров, события DOM и ошибки, чтобы вы могли экспортировать структурированный отчёт для отладки.",
   "logs.diag.toggleTitle": "Включить или отключить локальное ведение диагностического журнала",
@@ -401,5 +401,6 @@
   "logs.activity.colMatchedBy": "Совпадение по",
   "logs.activity.colScore": "Оценка",
   "logs.activity.extraRulesTitle": "Этому видео соответствуют правила этого типа ({count})",
-  "logs.activity.extraRulesMore": "и ещё {count}"
+  "logs.activity.extraRulesMore": "и ещё {count}",
+  "rules.editor.thresholdHint": "Меньший % находит больше похожих видео · Больший % требует более точных совпадений (96%+ = только точные слова)."
 }

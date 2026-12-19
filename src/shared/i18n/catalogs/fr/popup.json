@@ -91,5 +91,7 @@
   "builtin.visionNote": "Signaux 18+ et texte actifs — activez l'IA visuelle intelligente dans le Tableau de bord pour analyser aussi miniatures et images en Lecture.",
   "footer.advancedMode": "Mode avancé",
   "footer.githubTitle": "Ouvrir le dépôt GitHub de Picalu",
-  "footer.issuesTitle": "Signaler un bug sur GitHub Issues"
+  "footer.issuesTitle": "Signaler un bug sur GitHub Issues",
+  "threshold.hintBroader": "Plus large (plus de résultats)",
+  "threshold.hintStricter": "Plus strict (moins de résultats)"
 }

@@ -13,6 +13,7 @@ import { formatDiagTime, levelBadgeClass } from './log-formatters';
 interface DiagnosticsPanelProps {
   diagEnabled: boolean;
   diagTotal: number;
+  maxDiagEntries: number;
   filteredDiag: DiagnosticLogEntry[];
   diagQuery: string;
   diagLevel: 'all' | DiagnosticLevel;
@@ -36,6 +37,7 @@ interface DiagnosticsPanelProps {
 export function DiagnosticsPanel({
   diagEnabled,
   diagTotal,
+  maxDiagEntries,
   filteredDiag,
   diagQuery,
   diagLevel,
@@ -75,7 +77,7 @@ export function DiagnosticsPanel({
             <span className="badge badge-neutral">{t('guide.advancedBadge')}</span>
             <span className={`badge ${diagEnabled ? 'badge-success' : 'badge-neutral'}`}>
               {diagEnabled
-                ? t('logs.diag.recording', { count: diagTotal })
+                ? t('logs.diag.recording', { count: diagTotal, max: maxDiagEntries })
                 : t('logs.diag.paused')}
             </span>
           </div>

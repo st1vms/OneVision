@@ -9,7 +9,7 @@
   "mask.blockedByRulePct": "Diblokir oleh aturan: {rules} ({pct}% cocok)",
   "mask.hiddenBy": "Disembunyikan oleh: {rules}",
   "mask.adPill": "Iklan · {ruleName}",
-  "mask.hideAgainBtn": "Sembunyikan",
+  "mask.hideAgainBtn": "Sembunyikan lagi",
   "mask.hideAgainAria": "Sembunyikan video lagi ({rules})",
   "mask.hideAgainTitle": "Sembunyikan lagi ({rules})",
   "shelf.titleForYou": "Disorot untuk Anda",
@@ -61,5 +61,6 @@
   "watch.pausedBy": "Dijeda oleh aturan: {ruleName}",
   "watch.reasonFormat": "{heading} · {modality} ({pct}% keyakinan)",
   "watch.reasonPrefix": "Alasan: {excerpt}",
-  "watch.continue": "Lanjutkan menonton (tutup sampai dimuat ulang)"
+  "watch.continue": "Lanjutkan menonton (tutup sampai dimuat ulang)",
+  "mask.revealedBadge": "Ditampilkan"
 }

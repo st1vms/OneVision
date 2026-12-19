@@ -54,7 +54,7 @@ export const DASHBOARD_TAB_GUIDES: Record<DashboardTabKey, TabGuideSpec> = {
         items: [
           {
             label: 'Hide (Filter)',
-            text: 'Masks matching cards on Home, Subscriptions, Search, Explore hubs (e.g. Music, Gaming, Podcasts), channel pages, and Up Next with a placeholder overlay showing descriptive match tags and hover tooltips for every triggered rule (click "Reveal anyway" anytime to inspect the video with a rose filter highlight and a top-right "Hide" chip button to re-hide it back; reveals reset when you switch pages or Home filter chips), masks active and preloaded Shorts with audio pause/mute (plus a top-right "Hide" chip after revealing), and can pause & blur Watch playback.',
+            text: 'Masks matching cards on Home, Subscriptions, Search, Explore hubs (e.g. Music, Gaming, Podcasts), channel pages, and Up Next with a placeholder overlay showing descriptive match tags and hover tooltips for every triggered rule (click "Reveal anyway" anytime to inspect the video with a dashed rose outline, a "Revealed" badge, and a top-right "Hide again" chip button to re-hide it back; reveals reset when you switch pages or Home filter chips), masks active and preloaded Shorts with audio pause/mute (plus a "Revealed" badge and top-right "Hide again" chip after revealing), and can pause & blur Watch playback.',
           },
           {
             label: 'Highlight & Pin',
@@ -70,7 +70,7 @@ export const DASHBOARD_TAB_GUIDES: Record<DashboardTabKey, TabGuideSpec> = {
           },
           {
             label: 'Remember revealed videos',
-            text: 'Disabled by default. Turn on "Remember revealed videos" inside any Hide topic (in the Popup or Dashboard) to keep videos, Shorts, and Watch "Continue" overrides manually revealed for that rule visible across page reloads (marked with a "Remember revealed" badge on the topic card). Click the "Hide" chip on any revealed card to forget it again, or toggle the setting off to immediately clear that topic\'s remembered cache.',
+            text: 'Disabled by default. Turn on "Remember revealed videos" inside any Hide topic (in the Popup or Dashboard) to keep videos, Shorts, and Watch "Continue" overrides manually revealed for that rule visible across page reloads (marked with a "Remember revealed" badge on the topic card). Click the "Hide again" chip on any revealed card to forget it again, or toggle the setting off to immediately clear that topic\'s remembered cache.',
           },
         ],
       },
@@ -94,7 +94,7 @@ export const DASHBOARD_TAB_GUIDES: Record<DashboardTabKey, TabGuideSpec> = {
             text: 'Great everyday default. Catches direct matches, multilingual synonyms, and closely related thumbnails while keeping tangential SEO tag-stuffing out.',
           },
           {
-            label: 'Broad (52%)',
+            label: 'Broad (58%)',
             text: 'Best for discovery highlighters when you also want loosely related videos and related-artist SEO tag hits.',
           },
         ],
@@ -128,7 +128,7 @@ export const DASHBOARD_TAB_GUIDES: Record<DashboardTabKey, TabGuideSpec> = {
           },
           {
             label: 'Thumbnails & Video Frames',
-            text: 'Requires a Visual Smart AI pack (Recommended or High Precision). When Smart AI is off, set to Text Only, or a visual model pack is not enabled yet, the Thumbnails source button and checkbox are disabled with a hover tooltip reminding you to enable a visual Smart AI model (while preserving your saved rule setting if you enable vision later). When active, scans the cover thumbnail and mid-video keyframes on cards (plus live sampled frames on /watch); when adding a new topic, the AI checks whether any keyword is visual and auto-toggles Thumbnails accordingly. When a topic has non-visual keywords only and Thumbnails is auto-disabled, a small banner appears on the topic editor and topic card in both the Dashboard and Popup.',
+            text: 'Requires a Visual Smart AI pack (Recommended or High Precision). When Smart AI is off, set to Text Only, or a visual model pack is not enabled yet, the Thumbnails source button and checkbox are disabled with a hover tooltip reminding you to enable a visual Smart AI model (while preserving your saved rule setting if you enable vision later). When active, scans the cover thumbnail and mid-video keyframes on cards (plus live sampled frames on /watch); when adding a new topic, the AI checks whether any keyword is visual and auto-toggles Thumbnails accordingly. When a topic has non-visual keywords only and Thumbnails is auto-disabled, a small banner appears on the topic editor, topic card, and Live Rule Sandbox in the Dashboard and Popup.',
           },
           {
             label: 'Captions & Transcript',
@@ -171,7 +171,7 @@ export const DASHBOARD_TAB_GUIDES: Record<DashboardTabKey, TabGuideSpec> = {
           },
           {
             label: 'Exact threshold & backups',
-            text: 'Dial confidence from 35% to 98% (96%+ enforces exact title/channel matching) and use Export/Import JSON to back up or share your rules.',
+            text: 'Dial confidence from 35% to 98% (lower catches more related matches, higher is stricter, and 96%+ enforces exact title/channel matching; slider changes apply on release to avoid mid-drag re-scans) and use Export/Import JSON to back up or share your rules.',
           },
         ],
       },
@@ -383,7 +383,7 @@ export const DASHBOARD_TAB_GUIDES: Record<DashboardTabKey, TabGuideSpec> = {
           },
           {
             label: 'Missing videos you expected?',
-            text: 'Try Broad (52%), add 1–2 synonym keywords, verify the target YouTube surface is checked, and confirm Smart AI is ready.',
+            text: 'Try Broad (58%), add 1–2 synonym keywords, verify the target YouTube surface is checked, and confirm Smart AI is ready.',
           },
         ],
       },

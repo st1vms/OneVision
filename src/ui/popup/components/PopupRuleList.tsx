@@ -37,7 +37,7 @@ export interface PopupRuleListProps {
   onCancelEditingRule: () => void;
   onInlineEditSave: (e: React.FormEvent, originalRule: Rule) => Promise<void>;
   onDeleteRule: (ruleId: string) => Promise<void>;
-  onThresholdInput: (ruleId: string, value: number) => void;
+  onThresholdInput: (ruleId: string, value: number, isDragging?: boolean) => void;
   onThresholdCommit: (ruleId: string, value: number) => Promise<void>;
   onRuleModalityToggle: (ruleId: string, key: ModalityKey, nextValue: boolean) => Promise<void>;
 }
@@ -442,7 +442,7 @@ export function PopupRuleList({
                     threshold={effectiveThreshold}
                     advancedMode={advancedMode}
                     ariaLabelPrefix={rule.name}
-                    onChange={(val) => onThresholdInput(rule.id, val)}
+                    onChange={(val, isDragging) => onThresholdInput(rule.id, val, isDragging)}
                     onCommit={(val) => void onThresholdCommit(rule.id, val)}
                   />
                   <SourcePicker

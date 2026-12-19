@@ -343,7 +343,7 @@
   "logs.stats.cacheHitRate": "缓存命中率",
   "logs.stats.avgLatency": "平均延迟",
   "logs.diag.title": "诊断日志与导出",
-  "logs.diag.recording": "记录中 · {count} 条事件",
+  "logs.diag.recording": "记录中 · {count} / {max} 条事件",
   "logs.diag.paused": "已暂停",
   "logs.diag.desc": "在当前设备本地记录 AI 模型设置、WebGPU/WASM 状态、第 1/2 阶段元数据与关键帧评分、YouTube 分类、字幕/帧检测、DOM 事件和错误，便于您导出结构化的故障排查包。",
   "logs.diag.toggleTitle": "开关本地诊断日志记录",
@@ -401,5 +401,6 @@
   "logs.activity.colMatchedBy": "匹配依据",
   "logs.activity.colScore": "分数",
   "logs.activity.extraRulesTitle": "此类型共有 {count} 条规则匹配了该视频",
-  "logs.activity.extraRulesMore": "另 +{count} 条"
+  "logs.activity.extraRulesMore": "另 +{count} 条",
+  "rules.editor.thresholdHint": "较低 % 捕获更多相关视频 · 较高 % 要求更严格匹配（96%+ 仅限精确词）。"
 }

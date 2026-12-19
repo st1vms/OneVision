@@ -182,6 +182,12 @@ export function RuleSandboxPanel({
             );
           })}
         </div>
+        {!draft.modalities.visual && draft.visualAutoDisabled && visionAvailable && (
+          <div className="banner banner-soft rule-visual-auto-banner" role="status">
+            <UiIcon name="image" size={12} />
+            <span>{t('rule.visualAutoDisabled')}</span>
+          </div>
+        )}
         <span className="field-hint">{t('rules.sandbox.activeSourcesHint')}</span>
       </div>
 

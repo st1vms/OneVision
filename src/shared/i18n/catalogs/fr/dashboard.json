@@ -343,7 +343,7 @@
   "logs.stats.cacheHitRate": "Taux de succès cache",
   "logs.stats.avgLatency": "Latence moyenne",
   "logs.diag.title": "Journalisation et export de diagnostic",
-  "logs.diag.recording": "Enregistrement · {count} événements",
+  "logs.diag.recording": "Enregistrement · {count} / {max} événements",
   "logs.diag.paused": "En pause",
   "logs.diag.desc": "Enregistre localement sur cet appareil la configuration des modèles d'IA, l'état WebGPU/WASM, les scores de métadonnées et d'images clés (Passes 1/2), les catégories YouTube, les vérifications sous-titres/images, les événements DOM et les erreurs afin de pouvoir exporter un rapport de dépannage structuré.",
   "logs.diag.toggleTitle": "Activer ou désactiver la journalisation locale de diagnostic",
@@ -401,5 +401,6 @@
   "logs.activity.colMatchedBy": "Correspondance par",
   "logs.activity.colScore": "Score",
   "logs.activity.extraRulesTitle": "{count} règles de ce type ont correspondu à cette vidéo",
-  "logs.activity.extraRulesMore": "+{count} de plus"
+  "logs.activity.extraRulesMore": "+{count} de plus",
+  "rules.editor.thresholdHint": "Un % plus bas détecte plus de vidéos liées · Un % plus haut exige des correspondances plus proches (96%+ = mots exacts)."
 }

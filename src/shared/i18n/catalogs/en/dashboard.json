@@ -343,7 +343,7 @@
   "logs.stats.cacheHitRate": "Cache Hit Rate",
   "logs.stats.avgLatency": "Avg Latency",
   "logs.diag.title": "Diagnostic Logging & Export",
-  "logs.diag.recording": "Recording · {count} events",
+  "logs.diag.recording": "Recording · {count} / {max} events",
   "logs.diag.paused": "Paused",
   "logs.diag.desc": "Records local AI model setup, WebGPU/WASM status, Pass 1/2 metadata & keyframe scoring, YouTube categories, caption/frame checks, DOM events, and errors locally on this device so you can export a structured troubleshooting bundle.",
   "logs.diag.toggleTitle": "Toggle local diagnostic logging",
@@ -401,5 +401,6 @@
   "logs.activity.colMatchedBy": "Matched by",
   "logs.activity.colScore": "Score",
   "logs.activity.extraRulesTitle": "{count} rules of this type matched this video",
-  "logs.activity.extraRulesMore": "+{count} more"
+  "logs.activity.extraRulesMore": "+{count} more",
+  "rules.editor.thresholdHint": "Lower % catches more related videos · Higher % requires closer matches (96%+ = exact words only)."
 }

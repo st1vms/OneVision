@@ -9,7 +9,7 @@
   "mask.blockedByRulePct": "Скрыто правилом: {rules} ({pct}% совпадение)",
   "mask.hiddenBy": "Скрыто: {rules}",
   "mask.adPill": "Реклама · {ruleName}",
-  "mask.hideAgainBtn": "Скрыть",
+  "mask.hideAgainBtn": "Скрыть снова",
   "mask.hideAgainAria": "Скрыть видео снова ({rules})",
   "mask.hideAgainTitle": "Скрыть снова ({rules})",
   "shelf.titleForYou": "Выделено для вас",
@@ -61,5 +61,6 @@
   "watch.pausedBy": "Пауза по правилу: {ruleName}",
   "watch.reasonFormat": "{heading} · {modality} ({pct}% уверенности)",
   "watch.reasonPrefix": "Причина: {excerpt}",
-  "watch.continue": "Продолжить просмотр (скрыть до перезагрузки)"
+  "watch.continue": "Продолжить просмотр (скрыть до перезагрузки)",
+  "mask.revealedBadge": "Показано"
 }

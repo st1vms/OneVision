@@ -91,5 +91,7 @@
   "builtin.visionNote": "18+ 标记与文本检测已生效 — 在控制台中启用视觉智能 AI 还可筛查缩略图与观看帧。",
   "footer.advancedMode": "高级模式",
   "footer.githubTitle": "打开 Picalu GitHub 仓库",
-  "footer.issuesTitle": "在 GitHub Issues 报告 Bug"
+  "footer.issuesTitle": "在 GitHub Issues 报告 Bug",
+  "threshold.hintBroader": "更宽（匹配更多）",
+  "threshold.hintStricter": "更严（匹配更少）"
 }

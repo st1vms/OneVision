@@ -1017,4 +1017,62 @@ describe('Visibility-First Top-to-Bottom Ordering & 0ms Stage 0 Fast Path', () =
       window.history.replaceState({}, '', '/');
     }
   });
+
+  it('discovers standalone ytm-shorts-lockup-view-model-v2 cards with #cooking hashtag without double-scanning nested v1 wrappers', () => {
+    window.history.replaceState({}, '', '/results?search_query=cooking');
+    document.body.innerHTML = `
+      <ytd-search role="main">
+        <ytd-section-list-renderer>
+          <div id="contents">
+            <ytm-shorts-lockup-view-model-v2 id="standalone-v2">
+              <a href="/shorts/cookV200001">
+                <div class="shortsLockupViewModelHostThumbnailParentContainer">
+                  <img class="ytCoreImageHost" src="https://i.ytimg.com/vi/cookV200001/oar2.jpg" />
+                </div>
+              </a>
+              <h3>
+                <a class="shortsLockupViewModelHostOutsideMetadataEndpoint" href="/shorts/cookV200001">
+                  <span class="yt-core-attributed-string">Quick Pasta #cooking</span>
+                </a>
+              </h3>
+            </ytm-shorts-lockup-view-model-v2>
+            <ytd-rich-item-renderer id="nested-wrapper">
+              <ytm-shorts-lockup-view-model-v2>
+                <ytm-shorts-lockup-view-model>
+                  <a href="/shorts/cookNest002">
+                    <div class="shortsLockupViewModelHostThumbnailParentContainer">
+                      <img class="ytCoreImageHost" src="https://i.ytimg.com/vi/cookNest002/oar2.jpg" />
+                    </div>
+                  </a>
+                  <h3>
+                    <a href="/shorts/cookNest002">
+                      <span class="yt-core-attributed-string">Nested #cooking</span>
+                    </a>
+                  </h3>
+                </ytm-shorts-lockup-view-model>
+              </ytm-shorts-lockup-view-model-v2>
+            </ytd-rich-item-renderer>
+          </div>
+        </ytd-section-list-renderer>
+      </ytd-search>
+    `;
+
+    const evaluatedIds: string[] = [];
+    const scanner = new CardSurfaceScanner({
+      surface: 'feed',
+      cardSelector: YT_SELECTORS.feedCards,
+      scanRootResolver: findFeedScanRoot,
+      mountResolver: () => document.querySelector<HTMLElement>('#contents'),
+      onRequestEvaluate: (videos) => {
+        for (const v of videos) evaluatedIds.push(v.videoId);
+      },
+    });
+    try {
+      scanner.start('hash-v2-short', true);
+      expect(evaluatedIds).toEqual(['cookV200001', 'cookNest002']);
+    } finally {
+      scanner.stop();
+      window.history.replaceState({}, '', '/');
+    }
+  });
 });

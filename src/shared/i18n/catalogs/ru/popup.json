@@ -91,5 +91,7 @@
   "builtin.visionNote": "Флаги 18+ и текст уже работают — включите визуальный Умный ИИ в Панели управления, чтобы проверять также превью и кадры при просмотре.",
   "footer.advancedMode": "Расширенный режим",
   "footer.githubTitle": "Открыть репозиторий Picalu на GitHub",
-  "footer.issuesTitle": "Сообщить об ошибке на GitHub Issues"
+  "footer.issuesTitle": "Сообщить об ошибке на GitHub Issues",
+  "threshold.hintBroader": "Шире (больше совпадений)",
+  "threshold.hintStricter": "Строже (меньше совпадений)"
 }

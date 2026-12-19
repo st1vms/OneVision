@@ -37,7 +37,7 @@ export function cosineSimilarity(a: Float32Array, b: Float32Array): number {
 
 /**
  * Empirically calibrated mapping from raw cosine similarity to [0, 1] confidence
- * aligned with user sensitivity presets (Broad 52% / Balanced 70% / Strict 85% / Exact 96%+):
+ * aligned with user sensitivity presets (Broad 58% / Balanced 70% / Strict 85% / Exact 96%+):
  *
  * - `text_text` (EmbeddingGemma-300M-ONNX with asymmetric query/document prompts):
  *   Spread across the dynamic range so raising the threshold smoothly filters weaker matches:

@@ -343,7 +343,7 @@
   "logs.stats.cacheHitRate": "Trafienia pamięci podręcznej",
   "logs.stats.avgLatency": "Śr. opóźnienie",
   "logs.diag.title": "Logowanie diagnostyczne i eksport",
-  "logs.diag.recording": "Nagrywanie · {count} zdarzeń",
+  "logs.diag.recording": "Nagrywanie · {count} / {max} zdarzeń",
   "logs.diag.paused": "Wstrzymano",
   "logs.diag.desc": "Rejestruje lokalnie na tym urządzeniu konfigurację modeli AI, status WebGPU/WASM, oceny metadanych i klatek kluczowych Krok 1/2, kategorie YouTube, sprawdzenia napisów/klatek, zdarzenia DOM i błędy, aby umożliwić eksport ustrukturyzowanego raportu.",
   "logs.diag.toggleTitle": "Przełącz lokalne logowanie diagnostyczne",
@@ -401,5 +401,6 @@
   "logs.activity.colMatchedBy": "Dopasowane przez",
   "logs.activity.colScore": "Wynik",
   "logs.activity.extraRulesTitle": "{count} reguły tego typu pasowały do tego filmu",
-  "logs.activity.extraRulesMore": "+{count} więcej"
+  "logs.activity.extraRulesMore": "+{count} więcej",
+  "rules.editor.thresholdHint": "Niższy % wyłapuje więcej powiązanych filmów · Wyższy % wymaga bliższych dopasowań (96%+ = tylko dokładne słowa)."
 }

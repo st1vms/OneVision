@@ -91,5 +91,7 @@
   "builtin.visionNote": "18+-Hinweise & Textprüfung sind aktiv — aktivieren Sie Visuelle Smarte KI im Dashboard, um auch Vorschaubilder & Wiedergabebilder zu prüfen.",
   "footer.advancedMode": "Erweiterter Modus",
   "footer.githubTitle": "Picalu-GitHub-Repository öffnen",
-  "footer.issuesTitle": "Fehler über GitHub Issues melden"
+  "footer.issuesTitle": "Fehler über GitHub Issues melden",
+  "threshold.hintBroader": "Breiter (mehr Treffer)",
+  "threshold.hintStricter": "Strenger (weniger Treffer)"
 }

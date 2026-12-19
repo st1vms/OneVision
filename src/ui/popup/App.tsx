@@ -300,7 +300,7 @@ function PopupAppInner({
   );
 
   const handleRuleThresholdInput = useCallback(
-    (ruleId: string, threshold: number) => {
+    (ruleId: string, threshold: number, isDragging = false) => {
       const rounded = Math.round(threshold * 100) / 100;
       lastCommittedRef.current.delete(ruleId);
       const next = { ...draftThresholdsRef.current, [ruleId]: rounded };
@@ -309,11 +309,16 @@ function PopupAppInner({
       const existing = commitTimersRef.current.get(ruleId);
       if (existing !== undefined) {
         window.clearTimeout(existing);
+        commitTimersRef.current.delete(ruleId);
+      }
+      if (isDragging) {
+        // Wait for pointer/touch release (onCommit) so dragging never triggers mid-drag rescans
+        return;
       }
       const timerId = window.setTimeout(() => {
         commitTimersRef.current.delete(ruleId);
         void commitRuleThreshold(ruleId, rounded);
-      }, 180);
+      }, 450);
       commitTimersRef.current.set(ruleId, timerId);
     },
     [commitRuleThreshold]
@@ -799,7 +804,7 @@ function PopupAppInner({
           </a>
           <button
             type="button"
-            className="btn btn-sm btn-ghost btn-icon"
+            className="btn btn-sm btn-icon popup-theme-btn"
             onClick={toggleTheme}
             title={themeToggleLabel}
             aria-label={themeToggleLabel}

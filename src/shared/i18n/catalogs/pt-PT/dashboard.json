@@ -343,7 +343,7 @@
   "logs.stats.cacheHitRate": "Taxa de Acerto da Cache",
   "logs.stats.avgLatency": "Latência Média",
   "logs.diag.title": "Registo e Exportação de Diagnóstico",
-  "logs.diag.recording": "A gravar · {count} eventos",
+  "logs.diag.recording": "A gravar · {count} / {max} eventos",
   "logs.diag.paused": "Em pausa",
   "logs.diag.desc": "Regista a configuração local de modelos de IA, estado WebGPU/WASM, pontuação de metadados e fotogramas-chave das Fases 1/2, categorias do YouTube, verificações de legendas/fotogramas, eventos DOM e erros localmente neste dispositivo para poder exportar um pacote estruturado de diagnóstico.",
   "logs.diag.toggleTitle": "Alternar registo local de diagnóstico",
@@ -401,5 +401,6 @@
   "logs.activity.colMatchedBy": "Correspondência por",
   "logs.activity.colScore": "Pontuação",
   "logs.activity.extraRulesTitle": "{count} regras deste tipo corresponderam a este vídeo",
-  "logs.activity.extraRulesMore": "+{count} mais"
+  "logs.activity.extraRulesMore": "+{count} mais",
+  "rules.editor.thresholdHint": "% menor capta mais vídeos relacionados · % maior exige correspondências mais exatas (96%+ = apenas palavras exatas)."
 }

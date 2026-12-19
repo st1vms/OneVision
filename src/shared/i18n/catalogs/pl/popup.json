@@ -91,5 +91,7 @@
   "builtin.visionNote": "Oznaczenia 18+ i sprawdzanie tekstu działają teraz — włącz Wizualną Inteligentną AI w Panelu, aby skanować także miniatury i klatki podczas odtwarzania.",
   "footer.advancedMode": "Tryb zaawansowany",
   "footer.githubTitle": "Otwórz repozytorium Picalu na GitHubie",
-  "footer.issuesTitle": "Zgłoś błąd w GitHub Issues"
+  "footer.issuesTitle": "Zgłoś błąd w GitHub Issues",
+  "threshold.hintBroader": "Szerszy (więcej dopasowań)",
+  "threshold.hintStricter": "Bardziej rygorystyczny (mniej)"
 }

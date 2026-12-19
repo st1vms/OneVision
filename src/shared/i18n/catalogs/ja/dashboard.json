@@ -343,7 +343,7 @@
   "logs.stats.cacheHitRate": "キャッシュヒット率",
   "logs.stats.avgLatency": "平均遅延",
   "logs.diag.title": "診断ログとエクスポート",
-  "logs.diag.recording": "記録中 · {count} 件のイベント",
+  "logs.diag.recording": "記録中 · {count} / {max} 件のイベント",
   "logs.diag.paused": "一時停止中",
   "logs.diag.desc": "ローカル AI モデル設定、WebGPU/WASM 状態、パス 1/2 のメタデータおよびキーフレームスコア、YouTube カテゴリ、字幕/フレームチェック、DOM イベント、エラーをこのデバイス上にローカル記録し、構造化されたトラブルシューティングバンドルをエクスポートできます。",
   "logs.diag.toggleTitle": "ローカル診断ログの記録を切り替え",
@@ -401,5 +401,6 @@
   "logs.activity.colMatchedBy": "一致理由",
   "logs.activity.colScore": "スコア",
   "logs.activity.extraRulesTitle": "この種類のルールが {count} 件この動画に一致しました",
-  "logs.activity.extraRulesMore": "他 +{count} 件"
+  "logs.activity.extraRulesMore": "他 +{count} 件",
+  "rules.editor.thresholdHint": "低い % は関連動画を広く検出 · 高い % はより厳密な一致を要求します（96%+ は完全一致のみ）。"
 }

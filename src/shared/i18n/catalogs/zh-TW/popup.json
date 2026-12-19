@@ -91,5 +91,7 @@
   "builtin.visionNote": "18+ 標記與文字篩檢已啟用 — 在主控台啟用視覺智慧 AI 即可同時篩檢縮圖與觀看畫格。",
   "footer.advancedMode": "進階模式",
   "footer.githubTitle": "開啟 Picalu GitHub 存放庫",
-  "footer.issuesTitle": "在 GitHub Issues 回報臭蟲"
+  "footer.issuesTitle": "在 GitHub Issues 回報臭蟲",
+  "threshold.hintBroader": "更寬（符合更多）",
+  "threshold.hintStricter": "更嚴（符合更少）"
 }

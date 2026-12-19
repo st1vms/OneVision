@@ -91,5 +91,7 @@
   "builtin.visionNote": "Sinais +18 e texto ativos agora — ative a IA Visual Inteligente no Painel para analisar também miniaturas e fotogramas no Watch.",
   "footer.advancedMode": "Modo Avançado",
   "footer.githubTitle": "Abrir repositório do Picalu no GitHub",
-  "footer.issuesTitle": "Comunicar um erro no GitHub Issues"
+  "footer.issuesTitle": "Comunicar um erro no GitHub Issues",
+  "threshold.hintBroader": "Mais amplo (mais resultados)",
+  "threshold.hintStricter": "Mais restrito (menos resultados)"
 }

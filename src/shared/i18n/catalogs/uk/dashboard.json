@@ -343,7 +343,7 @@
   "logs.stats.cacheHitRate": "Влучань у кеш",
   "logs.stats.avgLatency": "Середня затримка",
   "logs.diag.title": "Діагностичний журнал і експорт",
-  "logs.diag.recording": "Запис · подій: {count}",
+  "logs.diag.recording": "Запис · подій: {count} / {max}",
   "logs.diag.paused": "На паузі",
   "logs.diag.desc": "Локально записує налаштування ШІ-моделей, статус WebGPU/WASM, оцінювання метаданих і кадрів у проходах 1/2, категорії YouTube, перевірки субтитрів/кадрів, події DOM і помилки на цьому пристрої, щоб ви могли експортувати структурований пакет для діагностики.",
   "logs.diag.toggleTitle": "Увімкнути або вимкнути локальне ведення діагностичного журналу",
@@ -401,5 +401,6 @@
   "logs.activity.colMatchedBy": "Збіг за",
   "logs.activity.colScore": "Оцінка",
   "logs.activity.extraRulesTitle": "З цим відео збігаються правила цього типу ({count})",
-  "logs.activity.extraRulesMore": "і ще {count}"
+  "logs.activity.extraRulesMore": "і ще {count}",
+  "rules.editor.thresholdHint": "Менший % знаходить більше схожих відео · Більший % вимагає точніших збігів (96%+ = лише точні слова)."
 }

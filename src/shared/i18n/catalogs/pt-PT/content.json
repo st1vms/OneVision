@@ -9,7 +9,7 @@
   "mask.blockedByRulePct": "Bloqueado pela regra: {rules} ({pct}% correspondência)",
   "mask.hiddenBy": "Ocultado por: {rules}",
   "mask.adPill": "Anúncio · {ruleName}",
-  "mask.hideAgainBtn": "Ocultar",
+  "mask.hideAgainBtn": "Voltar a ocultar",
   "mask.hideAgainAria": "Voltar a ocultar vídeo ({rules})",
   "mask.hideAgainTitle": "Voltar a ocultar ({rules})",
   "shelf.titleForYou": "Destacados para si",
@@ -61,5 +61,6 @@
   "watch.pausedBy": "Pausado pela regra: {ruleName}",
   "watch.reasonFormat": "{heading} · {modality} ({pct}% confiança)",
   "watch.reasonPrefix": "Motivo: {excerpt}",
-  "watch.continue": "Continuar a ver (dispensar até recarregar)"
+  "watch.continue": "Continuar a ver (dispensar até recarregar)",
+  "mask.revealedBadge": "Revelado"
 }

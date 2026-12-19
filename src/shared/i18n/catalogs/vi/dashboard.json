@@ -343,7 +343,7 @@
   "logs.stats.cacheHitRate": "Tỷ lệ trúng bộ đệm",
   "logs.stats.avgLatency": "Độ trễ TB",
   "logs.diag.title": "Nhật ký chẩn đoán & Xuất dữ liệu",
-  "logs.diag.recording": "Đang ghi · {count} sự kiện",
+  "logs.diag.recording": "Đang ghi · {count} / {max} sự kiện",
   "logs.diag.paused": "Đã tạm dừng",
   "logs.diag.desc": "Ghi lại quá trình thiết lập mô hình AI cục bộ, trạng thái WebGPU/WASM, điểm siêu dữ liệu & khung hình Vòng 1/2, danh mục YouTube, kiểm tra phụ đề/khung hình, sự kiện DOM và lỗi ngay trên thiết bị này để bạn có thể xuất gói khắc phục sự cố có cấu trúc.",
   "logs.diag.toggleTitle": "Bật/tắt ghi nhật ký chẩn đoán cục bộ",
@@ -401,5 +401,6 @@
   "logs.activity.colMatchedBy": "Khớp qua",
   "logs.activity.colScore": "Điểm",
   "logs.activity.extraRulesTitle": "Có {count} quy tắc loại này khớp với video này",
-  "logs.activity.extraRulesMore": "+{count} nữa"
+  "logs.activity.extraRulesMore": "+{count} nữa",
+  "rules.editor.thresholdHint": "% thấp hơn bắt nhiều video liên quan hơn · % cao hơn đòi hỏi khớp chặt hơn (96%+ = chỉ từ chính xác)."
 }

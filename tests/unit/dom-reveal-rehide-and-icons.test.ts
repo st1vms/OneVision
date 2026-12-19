@@ -199,19 +199,23 @@ describe('Revealed-Blocked Re-Hide Chips & Trusted-Types SVG Icons', () => {
       expect(blockCard.querySelector('[data-ytai-role="mask-overlay"]')).toBeNull();
       expect(blockCard.getAttribute('data-ytai-revealed-blocked')).toBe('true');
       expect(
+        blockCard.querySelector('[data-ytai-role="revealed-status-pill"]')?.textContent
+      ).toBe('Revealed');
+      expect(
         blockCard.querySelector('[data-ytai-role="revealed-filter-pills"]')?.textContent
       ).toContain('Spoilers');
       const rehideChip = blockCard.querySelector<HTMLButtonElement>('[data-ytai-role="rehide-chip"]')!;
       expect(rehideChip).not.toBeNull();
-      expect(rehideChip.textContent).toContain('Hide');
+      expect(rehideChip.textContent).toContain('Hide again');
 
       // Live page counts STILL reflect the Hide rule after revealing!
       const afterRevealCounts = scanner.getLivePageCounts();
       expect(afterRevealCounts.blockedIds.size).toBe(2);
 
-      // Click top-right Hide chip -> immediately re-masks the video & removes revealed highlight
+      // Click top-right Hide again chip -> immediately re-masks the video & removes revealed highlight
       rehideChip.click();
       expect(blockCard.getAttribute('data-ytai-revealed-blocked')).toBeNull();
+      expect(blockCard.querySelector('[data-ytai-role="revealed-status-pill"]')).toBeNull();
       expect(blockCard.querySelector('[data-ytai-role="rehide-chip"]')).toBeNull();
       expect(blockCard.querySelector('[data-ytai-role="mask-overlay"]')).not.toBeNull();
 
@@ -374,7 +378,7 @@ describe('Revealed-Blocked Re-Hide Chips & Trusted-Types SVG Icons', () => {
     });
     const rehideBtn = cardHost.querySelector<HTMLButtonElement>('[data-ytai-role="rehide-chip"]')!;
     expect(rehideBtn.querySelector('svg[data-ytai-icon="eye-off"]')).not.toBeNull();
-    expect(rehideBtn.textContent).toBe('Hide');
+    expect(rehideBtn.textContent).toBe('Hide again');
 
     // 2. Highlighted Shelf Collapse/Expand button swaps chevron-up <-> chevron-down cleanly
     const mount = document.createElement('div');

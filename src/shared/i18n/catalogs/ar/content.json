@@ -9,7 +9,7 @@
   "mask.blockedByRulePct": "محجوب بالقاعدة: {rules} ({pct}% تطابق)",
   "mask.hiddenBy": "مخفي بواسطة: {rules}",
   "mask.adPill": "إعلان · {ruleName}",
-  "mask.hideAgainBtn": "إخفاء",
+  "mask.hideAgainBtn": "إخفاء مجددًا",
   "mask.hideAgainAria": "إخفاء الفيديو مجددًا ({rules})",
   "mask.hideAgainTitle": "إخفاء مجددًا ({rules})",
   "shelf.titleForYou": "مميّز لك",
@@ -61,5 +61,6 @@
   "watch.pausedBy": "متوقف بالقاعدة: {ruleName}",
   "watch.reasonFormat": "{heading} · {modality} ({pct}% ثقة)",
   "watch.reasonPrefix": "السبب: {excerpt}",
-  "watch.continue": "متابعة المشاهدة (إغلاق حتى إعادة التحميل)"
+  "watch.continue": "متابعة المشاهدة (إغلاق حتى إعادة التحميل)",
+  "mask.revealedBadge": "مكشوف"
 }

@@ -343,7 +343,7 @@
   "logs.stats.cacheHitRate": "Cache-Trefferquote",
   "logs.stats.avgLatency": "Ø-Latenz",
   "logs.diag.title": "Diagnoseprotokollierung & Export",
-  "logs.diag.recording": "Aufzeichnung läuft · {count} Ereignisse",
+  "logs.diag.recording": "Aufzeichnung läuft · {count} / {max} Ereignisse",
   "logs.diag.paused": "Pausiert",
   "logs.diag.desc": "Protokolliert die lokale KI-Modellersteinrichtung, WebGPU/WASM-Status, Pass-1/2-Metadaten- & Keyframe-Bewertung, YouTube-Kategorien, Untertitel-/Frame-Prüfungen, DOM-Ereignisse und Fehler lokal auf diesem Gerät für einen strukturierten Fehlerbericht.",
   "logs.diag.toggleTitle": "Lokale Diagnoseprotokollierung umschalten",
@@ -401,5 +401,6 @@
   "logs.activity.colMatchedBy": "Erkannt durch",
   "logs.activity.colScore": "Wert",
   "logs.activity.extraRulesTitle": "{count} Regeln dieses Typs trafen auf dieses Video zu",
-  "logs.activity.extraRulesMore": "+{count} weitere"
+  "logs.activity.extraRulesMore": "+{count} weitere",
+  "rules.editor.thresholdHint": "Niedrigere % erfassen mehr verwandte Videos · Höhere % verlangen engere Treffer (96%+ = nur exakte Wörter)."
 }

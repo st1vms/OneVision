@@ -102,6 +102,16 @@
   color: var(--text);
 }
 
+.threshold-slider-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: var(--text-muted);
+}
+
 /* Source Modality Chips (Popup & Dashboard Sandbox) */
 .source-picker {
   display: flex;

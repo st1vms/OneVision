@@ -9,7 +9,7 @@
   "mask.blockedByRulePct": "נחסם על ידי כלל: {rules} ({pct}% התאמה)",
   "mask.hiddenBy": "הוסתר על ידי: {rules}",
   "mask.adPill": "פרסומת · {ruleName}",
-  "mask.hideAgainBtn": "הסתר",
+  "mask.hideAgainBtn": "הסתר שוב",
   "mask.hideAgainAria": "הסתר סרטון שוב ({rules})",
   "mask.hideAgainTitle": "הסתר שוב ({rules})",
   "shelf.titleForYou": "מודגש עבורך",
@@ -61,5 +61,6 @@
   "watch.pausedBy": "הושהה על ידי כלל: {ruleName}",
   "watch.reasonFormat": "{heading} · {modality} ({pct}% ודאות)",
   "watch.reasonPrefix": "סיבה: {excerpt}",
-  "watch.continue": "המשך צפייה (הסתר הודעה עד לרענון)"
+  "watch.continue": "המשך צפייה (הסתר הודעה עד לרענון)",
+  "mask.revealedBadge": "נחשף"
 }

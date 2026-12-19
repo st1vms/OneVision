@@ -352,6 +352,7 @@ export function LogsView({
         <DiagnosticsPanel
           diagEnabled={diagEnabled}
           diagTotal={diagTotal}
+          maxDiagEntries={settings.maxDiagnosticEntries}
           filteredDiag={filteredDiag}
           diagQuery={diagQuery}
           diagLevel={diagLevel}

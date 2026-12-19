@@ -9,7 +9,7 @@
   "mask.blockedByRulePct": "Geblokkeerd door regel: {rules} ({pct}% match)",
   "mask.hiddenBy": "Verborgen door: {rules}",
   "mask.adPill": "Advertentie · {ruleName}",
-  "mask.hideAgainBtn": "Verbergen",
+  "mask.hideAgainBtn": "Opnieuw verbergen",
   "mask.hideAgainAria": "Video opnieuw verbergen ({rules})",
   "mask.hideAgainTitle": "Opnieuw verbergen ({rules})",
   "shelf.titleForYou": "Uitgelicht voor jou",
@@ -61,5 +61,6 @@
   "watch.pausedBy": "Gepauzeerd door regel: {ruleName}",
   "watch.reasonFormat": "{heading} · {modality} ({pct}% zekerheid)",
   "watch.reasonPrefix": "Reden: {excerpt}",
-  "watch.continue": "Verder kijken (negeren tot herladen)"
+  "watch.continue": "Verder kijken (negeren tot herladen)",
+  "mask.revealedBadge": "Weergegeven"
 }

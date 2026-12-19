@@ -343,7 +343,7 @@
   "logs.stats.cacheHitRate": "Rasio Hit Cache",
   "logs.stats.avgLatency": "Latensi Rata-rata",
   "logs.diag.title": "Pencatatan & Ekspor Diagnostik",
-  "logs.diag.recording": "Merekam · {count} peristiwa",
+  "logs.diag.recording": "Merekam · {count} / {max} peristiwa",
   "logs.diag.paused": "Dijeda",
   "logs.diag.desc": "Mencatat pengaturan model AI lokal, status WebGPU/WASM, penilaian metadata & keyframe Tahap 1/2, kategori YouTube, pemeriksaan subtitel/frame, peristiwa DOM, dan kesalahan secara lokal di perangkat ini agar Anda dapat mengekspor paket pemecahan masalah yang terstruktur.",
   "logs.diag.toggleTitle": "Aktifkan/nonaktifkan pencatatan diagnostik lokal",
@@ -401,5 +401,6 @@
   "logs.activity.colMatchedBy": "Cocok berdasarkan",
   "logs.activity.colScore": "Skor",
   "logs.activity.extraRulesTitle": "{count} aturan jenis ini cocok dengan video ini",
-  "logs.activity.extraRulesMore": "+{count} lainnya"
+  "logs.activity.extraRulesMore": "+{count} lainnya",
+  "rules.editor.thresholdHint": "% lebih rendah menangkap lebih banyak video terkait · % lebih tinggi lebih ketat (96%+ = hanya kata persis)."
 }

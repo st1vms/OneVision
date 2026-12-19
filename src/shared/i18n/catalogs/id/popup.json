@@ -91,5 +91,7 @@
   "builtin.visionNote": "Tanda 18+ & teks aktif sekarang — aktifkan AI Cerdas Visual di Dasbor untuk juga memindai thumbnail & frame Tonton.",
   "footer.advancedMode": "Mode lanjutan",
   "footer.githubTitle": "Buka repositori GitHub Picalu",
-  "footer.issuesTitle": "Laporkan bug di GitHub Issues"
+  "footer.issuesTitle": "Laporkan bug di GitHub Issues",
+  "threshold.hintBroader": "Lebih luas (lebih banyak cocok)",
+  "threshold.hintStricter": "Lebih ketat (lebih sedikit cocok)"
 }

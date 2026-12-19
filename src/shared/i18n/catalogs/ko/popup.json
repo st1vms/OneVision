@@ -91,5 +91,7 @@
   "builtin.visionNote": "18+ 플래그 및 텍스트 감지가 활성 상태입니다 — 썸네일과 시청 프레임도 검사하려면 대시보드에서 시각 스마트 AI를 켜세요.",
   "footer.advancedMode": "고급 모드",
   "footer.githubTitle": "Picalu GitHub 저장소 열기",
-  "footer.issuesTitle": "GitHub Issues에서 버그 신고"
+  "footer.issuesTitle": "GitHub Issues에서 버그 신고",
+  "threshold.hintBroader": "넓게 (더 많은 일치)",
+  "threshold.hintStricter": "엄격하게 (더 적은 일치)"
 }

@@ -91,5 +91,7 @@
   "builtin.visionNote": "18+ फ़्लैग और टेक्स्ट अभी सक्रिय हैं — थंबनेल और वॉच फ़्रेम की जाँच करने के लिए डैशबोर्ड में विज़ुअल स्मार्ट AI चालू करें।",
   "footer.advancedMode": "उन्नत मोड",
   "footer.githubTitle": "Picalu GitHub रिपॉज़िटरी खोलें",
-  "footer.issuesTitle": "GitHub Issues पर बग की रिपोर्ट करें"
+  "footer.issuesTitle": "GitHub Issues पर बग की रिपोर्ट करें",
+  "threshold.hintBroader": "व्यापक (अधिक मिलान)",
+  "threshold.hintStricter": "अधिक सख्त (कम मिलान)"
 }

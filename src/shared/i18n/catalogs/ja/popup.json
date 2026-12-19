@@ -91,5 +91,7 @@
   "builtin.visionNote": "18+ フラグとテキスト判定は有効です — サムネイルや視聴フレームも検査するにはダッシュボードでビジュアルスマートAIを有効にしてください。",
   "footer.advancedMode": "詳細モード",
   "footer.githubTitle": "Picalu の GitHub リポジトリを開く",
-  "footer.issuesTitle": "GitHub Issues でバグを報告"
+  "footer.issuesTitle": "GitHub Issues でバグを報告",
+  "threshold.hintBroader": "広め（一致を増やす）",
+  "threshold.hintStricter": "厳しめ（一致を絞る）"
 }

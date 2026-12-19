@@ -9,7 +9,7 @@
   "mask.blockedByRulePct": "Bị chặn bởi quy tắc: {rules} (khớp {pct}%)",
   "mask.hiddenBy": "Đã ẩn bởi: {rules}",
   "mask.adPill": "Quảng cáo · {ruleName}",
-  "mask.hideAgainBtn": "Ẩn",
+  "mask.hideAgainBtn": "Ẩn lại",
   "mask.hideAgainAria": "Ẩn lại video ({rules})",
   "mask.hideAgainTitle": "Ẩn lại ({rules})",
   "shelf.titleForYou": "Nổi bật dành cho bạn",
@@ -61,5 +61,6 @@
   "watch.pausedBy": "Tạm dừng bởi quy tắc: {ruleName}",
   "watch.reasonFormat": "{heading} · {modality} (độ tin cậy {pct}%)",
   "watch.reasonPrefix": "Lý do: {excerpt}",
-  "watch.continue": "Tiếp tục xem (bỏ qua cho đến khi tải lại)"
+  "watch.continue": "Tiếp tục xem (bỏ qua cho đến khi tải lại)",
+  "mask.revealedBadge": "Đã hiện"
 }

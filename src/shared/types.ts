@@ -51,7 +51,7 @@ export type ModelPackId = 'multilingual-lite' | 'multilingual-balanced' | 'text-
 export const SENSITIVITY_PRESETS = [
   { key: 'strict', label: 'Strict', hint: 'Only very close matches', value: 0.85 },
   { key: 'balanced', label: 'Balanced', hint: 'Recommended', value: 0.7 },
-  { key: 'broad', label: 'Broad', hint: 'Catches related ideas', value: 0.52 },
+  { key: 'broad', label: 'Broad', hint: 'Catches related ideas', value: 0.58 },
 ] as const;
 
 export type SensitivityPresetKey = (typeof SENSITIVITY_PRESETS)[number]['key'];
@@ -60,7 +60,7 @@ export const DEFAULT_RULE_THRESHOLD = 0.7;
 
 export function getSensitivityPresetKey(threshold: number): SensitivityPresetKey {
   if (threshold >= 0.78) return 'strict';
-  if (threshold <= 0.6) return 'broad';
+  if (threshold <= 0.64) return 'broad';
   return 'balanced';
 }
 

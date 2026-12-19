@@ -343,7 +343,7 @@
   "logs.stats.cacheHitRate": "Cache-trefpercentage",
   "logs.stats.avgLatency": "Gem. vertraging",
   "logs.diag.title": "Diagnoselogging & export",
-  "logs.diag.recording": "Opnemen · {count} gebeurtenissen",
+  "logs.diag.recording": "Opnemen · {count} / {max} gebeurtenissen",
   "logs.diag.paused": "Gepauzeerd",
   "logs.diag.desc": "Legt lokale AI-modelinstallatie, WebGPU/WASM-status, Pass 1/2 metadata- & keyframescores, YouTube-categorieën, ondertitel-/framecontroles, DOM-gebeurtenissen en fouten lokaal vast zodat je een gestructureerd diagnoserapport kunt exporteren.",
   "logs.diag.toggleTitle": "Lokale diagnoselogging in-/uitschakelen",
@@ -401,5 +401,6 @@
   "logs.activity.colMatchedBy": "Gematcht door",
   "logs.activity.colScore": "Score",
   "logs.activity.extraRulesTitle": "{count} regels van dit type kwamen overeen met deze video",
-  "logs.activity.extraRulesMore": "+{count} meer"
+  "logs.activity.extraRulesMore": "+{count} meer",
+  "rules.editor.thresholdHint": "Lager % pakt meer verwante video’s · Hoger % vereist strengere overeenkomsten (96%+ = alleen exacte woorden)."
 }
