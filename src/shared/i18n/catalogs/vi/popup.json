@@ -91,5 +91,7 @@
   "builtin.visionNote": "Cờ 18+ & văn bản đang hoạt động — bật AI Thông minh hình ảnh trong Bảng điều khiển để quét thêm hình thu nhỏ & khung hình Trang xem.",
   "footer.advancedMode": "Chế độ nâng cao",
   "footer.githubTitle": "Mở kho lưu trữ GitHub của Picalu",
-  "footer.issuesTitle": "Báo lỗi trên GitHub Issues"
+  "footer.issuesTitle": "Báo lỗi trên GitHub Issues",
+  "threshold.hintBroader": "Rộng hơn (nhiều kết quả hơn)",
+  "threshold.hintStricter": "Chặt hơn (ít kết quả hơn)"
 }

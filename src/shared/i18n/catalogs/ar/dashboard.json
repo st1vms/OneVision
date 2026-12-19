@@ -270,6 +270,11 @@
   "models.activeModelDesc": "بدّل فورًا بين النماذج المثبَّتة أو نزّل وضعًا آخر.",
   "models.useSmartAiLabel": "استخدام فهم الذكاء الاصطناعي الذكي",
   "models.useSmartAiDesc": "أوقفه إذا كنت تريد مطابقة كلمات دقيقة بسيطة فقط.",
+  "models.pacing.label": "تنظيم عمل GPU في الخلفية",
+  "models.pacing.desc": "يضيف فواصل قصيرة قابلة للإلغاء بين عمليات الفحص الخلفية عبر WebGPU لتقليل ارتفاع صوت مراوح GPU. تظل البطاقات المرئية ومقاطع الفيديو المخزنة مؤقتًا وبيئة الاختبار سريعة.",
+  "models.pacing.balanced": "متوازن — تصفح سلس ومراوح أهدأ (موصى به)",
+  "models.pacing.quiet": "هادئ — تبريد إضافي لـ GPU لأقل ضوضاء ممكنة",
+  "models.pacing.off": "إيقاف — أقصى سرعة (WebGPU بدون تقييد)",
   "models.chooseModeTitle": "اختر وضع الذكاء الاصطناعي الذكي",
   "models.installedSwitchHint": "تبدّل النماذج المثبَّتة محليًا دون إعادة التنزيل",
   "models.cpuNoticeLead": "تم اكتشاف جهاز يعتمد على المعالج فقط (WebGPU غير متاح):",
@@ -343,7 +348,7 @@
   "logs.stats.cacheHitRate": "معدل إصابة الذاكرة المؤقتة",
   "logs.stats.avgLatency": "متوسط الاستجابة",
   "logs.diag.title": "تسجيل التشخيصات والتصدير",
-  "logs.diag.recording": "قيد التسجيل · {count} حدثًا",
+  "logs.diag.recording": "قيد التسجيل · {count} / {max} حدثًا",
   "logs.diag.paused": "متوقف مؤقتًا",
   "logs.diag.desc": "يسجّل إعداد نماذج الذكاء الاصطناعي المحلية، وحالة WebGPU/WASM، وتقييم البيانات الوصفية والإطارات الرئيسية في المرحلتين 1/2، وفئات YouTube، وفحوصات الترجمة/الإطارات، وأحداث DOM، والأخطاء محليًا على هذا الجهاز لتتمكن من تصدير حزمة منظمة لاستكشاف الأخطاء.",
   "logs.diag.toggleTitle": "تبديل تسجيل التشخيصات المحلي",
@@ -401,5 +406,6 @@
   "logs.activity.colMatchedBy": "طابق عبر",
   "logs.activity.colScore": "الدرجة",
   "logs.activity.extraRulesTitle": "طابقت {count} قواعد من هذا النوع هذا الفيديو",
-  "logs.activity.extraRulesMore": "+{count} أخرى"
+  "logs.activity.extraRulesMore": "+{count} أخرى",
+  "rules.editor.thresholdHint": "نسبة أقل تلتقط مقاطع أكثر ارتباطًا · نسبة أعلى تتطلب تطابقًا أدق (96%+ = كلمات مطابقة فقط)."
 }

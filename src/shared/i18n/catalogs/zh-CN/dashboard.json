@@ -270,6 +270,11 @@
   "models.activeModelDesc": "在已安装模型间即时切换，或下载其他模式。",
   "models.useSmartAiLabel": "使用智能 AI 语义理解",
   "models.useSmartAiDesc": "如果您仅需简单的精确词匹配，请关闭此项。",
+  "models.pacing.label": "GPU 后台节奏控制",
+  "models.pacing.desc": "在 WebGPU 后台扫描之间加入短暂且可中断的停顿，以减少 GPU 风扇突然提速。可见卡片、缓存视频和实时规则沙盒仍保持高速。",
+  "models.pacing.balanced": "均衡 — 流畅浏览且风扇更安静（推荐）",
+  "models.pacing.quiet": "安静 — 额外 GPU 冷却以降低风扇噪音",
+  "models.pacing.off": "关闭 — 最高速度（不限速 WebGPU）",
   "models.chooseModeTitle": "选择智能 AI 模式",
   "models.installedSwitchHint": "已安装的模型可在本地直接切换，无需重新下载",
   "models.cpuNoticeLead": "检测到纯 CPU 设备（WebGPU 不可用）：",
@@ -343,7 +348,7 @@
   "logs.stats.cacheHitRate": "缓存命中率",
   "logs.stats.avgLatency": "平均延迟",
   "logs.diag.title": "诊断日志与导出",
-  "logs.diag.recording": "记录中 · {count} 条事件",
+  "logs.diag.recording": "记录中 · {count} / {max} 条事件",
   "logs.diag.paused": "已暂停",
   "logs.diag.desc": "在当前设备本地记录 AI 模型设置、WebGPU/WASM 状态、第 1/2 阶段元数据与关键帧评分、YouTube 分类、字幕/帧检测、DOM 事件和错误，便于您导出结构化的故障排查包。",
   "logs.diag.toggleTitle": "开关本地诊断日志记录",
@@ -401,5 +406,6 @@
   "logs.activity.colMatchedBy": "匹配依据",
   "logs.activity.colScore": "分数",
   "logs.activity.extraRulesTitle": "此类型共有 {count} 条规则匹配了该视频",
-  "logs.activity.extraRulesMore": "另 +{count} 条"
+  "logs.activity.extraRulesMore": "另 +{count} 条",
+  "rules.editor.thresholdHint": "较低 % 捕获更多相关视频 · 较高 % 要求更严格匹配（96%+ 仅限精确词）。"
 }

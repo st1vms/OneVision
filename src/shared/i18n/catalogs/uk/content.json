@@ -9,7 +9,7 @@
   "mask.blockedByRulePct": "Приховано правилом: {rules} ({pct}% збіг)",
   "mask.hiddenBy": "Приховано: {rules}",
   "mask.adPill": "Реклама · {ruleName}",
-  "mask.hideAgainBtn": "Приховати",
+  "mask.hideAgainBtn": "Приховати знову",
   "mask.hideAgainAria": "Знову приховати відео ({rules})",
   "mask.hideAgainTitle": "Приховати знову ({rules})",
   "shelf.titleForYou": "Виділено для вас",
@@ -61,5 +61,6 @@
   "watch.pausedBy": "Призупинено правилом: {ruleName}",
   "watch.reasonFormat": "{heading} · {modality} ({pct}% впевненості)",
   "watch.reasonPrefix": "Причина: {excerpt}",
-  "watch.continue": "Продовжити перегляд (прибрати до перезавантаження)"
+  "watch.continue": "Продовжити перегляд (прибрати до перезавантаження)",
+  "mask.revealedBadge": "Показано"
 }

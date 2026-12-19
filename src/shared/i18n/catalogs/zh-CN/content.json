@@ -61,5 +61,6 @@
   "watch.pausedBy": "已由规则暂停：{ruleName}",
   "watch.reasonFormat": "{heading} · {modality}（置信度 {pct}%）",
   "watch.reasonPrefix": "原因：{excerpt}",
-  "watch.continue": "继续观看（刷新页面前不再拦截）"
+  "watch.continue": "继续观看（刷新页面前不再拦截）",
+  "mask.revealedBadge": "已显示"
 }

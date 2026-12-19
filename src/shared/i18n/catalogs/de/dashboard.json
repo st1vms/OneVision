@@ -270,6 +270,11 @@
   "models.activeModelDesc": "Wechseln Sie sofort zwischen installierten Modellen oder laden Sie einen anderen Modus herunter.",
   "models.useSmartAiLabel": "Smarte-KI-Verständnis nutzen",
   "models.useSmartAiDesc": "Deaktivieren, wenn Sie nur einfachen exakten Wortabgleich möchten.",
+  "models.pacing.label": "GPU-Hintergrundtaktung",
+  "models.pacing.desc": "Fügt kurze, unterbrechbare Pausen zwischen WebGPU-Hintergrundscans ein, um GPU-Lüfterspitzen zu verringern. Sichtbare Karten, zwischengespeicherte Videos und die Live-Sandbox bleiben schnell.",
+  "models.pacing.balanced": "Ausgewogen — Flüssiges Surfen & leisere Lüfter (Empfohlen)",
+  "models.pacing.quiet": "Leise — Zusätzliche GPU-Abkühlung für geringste Lüfterlautstärke",
+  "models.pacing.off": "Aus — Maximale Geschwindigkeit (ungedrosseltes WebGPU)",
   "models.chooseModeTitle": "Smarte-KI-Modus wählen",
   "models.installedSwitchHint": "Installierte Modelle wechseln lokal ohne erneuten Download",
   "models.cpuNoticeLead": "Reines CPU-Gerät erkannt (WebGPU nicht verfügbar):",
@@ -343,7 +348,7 @@
   "logs.stats.cacheHitRate": "Cache-Trefferquote",
   "logs.stats.avgLatency": "Ø-Latenz",
   "logs.diag.title": "Diagnoseprotokollierung & Export",
-  "logs.diag.recording": "Aufzeichnung läuft · {count} Ereignisse",
+  "logs.diag.recording": "Aufzeichnung läuft · {count} / {max} Ereignisse",
   "logs.diag.paused": "Pausiert",
   "logs.diag.desc": "Protokolliert die lokale KI-Modellersteinrichtung, WebGPU/WASM-Status, Pass-1/2-Metadaten- & Keyframe-Bewertung, YouTube-Kategorien, Untertitel-/Frame-Prüfungen, DOM-Ereignisse und Fehler lokal auf diesem Gerät für einen strukturierten Fehlerbericht.",
   "logs.diag.toggleTitle": "Lokale Diagnoseprotokollierung umschalten",
@@ -401,5 +406,6 @@
   "logs.activity.colMatchedBy": "Erkannt durch",
   "logs.activity.colScore": "Wert",
   "logs.activity.extraRulesTitle": "{count} Regeln dieses Typs trafen auf dieses Video zu",
-  "logs.activity.extraRulesMore": "+{count} weitere"
+  "logs.activity.extraRulesMore": "+{count} weitere",
+  "rules.editor.thresholdHint": "Niedrigere % erfassen mehr verwandte Videos · Höhere % verlangen engere Treffer (96%+ = nur exakte Wörter)."
 }

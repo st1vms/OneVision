@@ -270,6 +270,11 @@
   "models.activeModelDesc": "설치된 모델 간에 즉시 전환하거나 다른 모드를 다운로드하세요.",
   "models.useSmartAiLabel": "스마트 AI 이해 사용",
   "models.useSmartAiDesc": "단순한 정확 단어 일치만 원한다면 끄세요.",
+  "models.pacing.label": "GPU 백그라운드 속도 조절",
+  "models.pacing.desc": "GPU 팬 급상승을 줄이기 위해 WebGPU 백그라운드 스캔 사이에 짧고 중단 가능한 대기 시간을 추가합니다. 화면에 보이는 카드, 캐시된 동영상, 샌드박스는 빠르게 유지됩니다.",
+  "models.pacing.balanced": "균형 — 부드러운 탐색 및 조용한 팬 (권장)",
+  "models.pacing.quiet": "조용함 — 최저 팬 소음을 위한 추가 GPU 냉각",
+  "models.pacing.off": "끄기 — 최대 속도 (WebGPU 제한 없음)",
   "models.chooseModeTitle": "스마트 AI 모드 선택",
   "models.installedSwitchHint": "설치된 모델은 다시 다운로드하지 않고 로컬에서 전환됩니다",
   "models.cpuNoticeLead": "CPU 전용 기기 감지됨(WebGPU 사용 불가):",
@@ -343,7 +348,7 @@
   "logs.stats.cacheHitRate": "캐시 적중률",
   "logs.stats.avgLatency": "평균 지연 시간",
   "logs.diag.title": "진단 로깅 및 내보내기",
-  "logs.diag.recording": "기록 중 · 이벤트 {count}개",
+  "logs.diag.recording": "기록 중 · 이벤트 {count} / {max}개",
   "logs.diag.paused": "일시 중지됨",
   "logs.diag.desc": "구조화된 문제 해결 번들을 내보낼 수 있도록 로컬 AI 모델 설정, WebGPU/WASM 상태, 1/2단계 메타데이터 및 키프레임 점수, YouTube 카테고리, 자막/프레임 검사, DOM 이벤트 및 오류를 이 기기에 로컬로 기록합니다.",
   "logs.diag.toggleTitle": "로컬 진단 로깅 전환",
@@ -401,5 +406,6 @@
   "logs.activity.colMatchedBy": "일치 기준",
   "logs.activity.colScore": "점수",
   "logs.activity.extraRulesTitle": "이 유형의 규칙 {count}개가 이 동영상과 일치했습니다",
-  "logs.activity.extraRulesMore": "+{count}개 더"
+  "logs.activity.extraRulesMore": "+{count}개 더",
+  "rules.editor.thresholdHint": "낮은 %는 관련 영상을 더 넓게 감지 · 높은 %는 더 엄격한 일치를 요구합니다(96%+ = 정확한 단어만)."
 }

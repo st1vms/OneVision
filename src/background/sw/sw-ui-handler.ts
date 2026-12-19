@@ -217,6 +217,7 @@ async function handleUiExportDiagnostics(
     youtubeRateLimitBackoffRemainingMs: rateLimitState.backoffRemainingMs,
     pageDataOnlyMode: Boolean(settings.pageDataOnlyMode),
     lowTrafficMode: Boolean(settings.lowTrafficMode),
+    gpuPacingMode: settings.gpuPacingMode,
     languagePreference: settings.language ?? 'auto',
     resolvedLocale: resolveLocalePreference(settings.language),
     pass2Queues: {

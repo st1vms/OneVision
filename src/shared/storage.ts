@@ -4,6 +4,7 @@ import {
   DEFAULT_SETTINGS,
   isChannelModalityEnabled,
   type ExtensionSettings,
+  type GpuPacingMode,
   type RememberedRevealsByRule,
   type Rule,
   type RuleType,
@@ -609,12 +610,19 @@ export async function appendRulesAtomic(newRules: Rule[]): Promise<Rule[]> {
   });
 }
 
+function isGpuPacingMode(value: unknown): value is GpuPacingMode {
+  return value === 'off' || value === 'balanced' || value === 'quiet';
+}
+
 export async function getSettings(): Promise<ExtensionSettings> {
   const data = await chrome.storage.local.get(STORAGE_KEYS.SETTINGS);
   const raw = data[STORAGE_KEYS.SETTINGS] as Partial<ExtensionSettings> | undefined;
   return {
     ...DEFAULT_SETTINGS,
     ...(raw ?? {}),
+    gpuPacingMode: isGpuPacingMode(raw?.gpuPacingMode)
+      ? raw.gpuPacingMode
+      : DEFAULT_SETTINGS.gpuPacingMode,
     language: isLocalePreference(raw?.language) ? raw.language : DEFAULT_SETTINGS.language,
   };
 }

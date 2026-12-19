@@ -83,6 +83,7 @@ export async function handleStorageChanged(
     const prevConsent = hasAcceptedConsent(swState.cachedSettings);
     const prevPack = swState.cachedSettings.modelPack;
     const prevBackend = swState.cachedSettings.backendPreference;
+    const prevGpuPacing = swState.cachedSettings.gpuPacingMode;
     const prevAi = swState.cachedSettings.aiEnabled;
     const prevMaster = swState.cachedSettings.masterEnabled;
     const prevHideShortsAds = swState.cachedSettings.hideShortsAds;
@@ -122,6 +123,7 @@ export async function handleStorageChanged(
       swState.cachedSettings.aiEnabled !== prevAi;
     modelSettingsChanged =
       engineConfigChanged ||
+      swState.cachedSettings.gpuPacingMode !== prevGpuPacing ||
       swState.cachedSettings.diagnosticLoggingEnabled !== prevDiag;
     syncYouTubeRequestPolicy();
     if (swState.cachedSettings.pageDataOnlyMode) {
@@ -142,6 +144,7 @@ export async function handleStorageChanged(
         aiEnabled: swState.cachedSettings.aiEnabled,
         modelPack: swState.cachedSettings.modelPack,
         backendPreference: swState.cachedSettings.backendPreference,
+        gpuPacingMode: swState.cachedSettings.gpuPacingMode,
         diagnosticLoggingEnabled: swState.cachedSettings.diagnosticLoggingEnabled,
         watchSampleFps: swState.cachedSettings.watchSampleFps,
         advancedMode: swState.cachedSettings.advancedMode,

@@ -270,6 +270,11 @@
   "models.activeModelDesc": "Przełączaj natychmiast między zainstalowanymi modelami lub pobierz inny tryb.",
   "models.useSmartAiLabel": "Użyj rozumienia Inteligentnej AI",
   "models.useSmartAiDesc": "Wyłącz, jeśli chcesz tylko prostego dopasowania dokładnych słów.",
+  "models.pacing.label": "Rytm pracy GPU w tle",
+  "models.pacing.desc": "Dodaje krótkie, przerywalne przerwy między skanowaniami WebGPU w tle, aby ograniczyć skoki obrotów wentylatorów GPU. Widoczne karty, filmy w pamięci podręcznej i Piaskownica pozostają szybkie.",
+  "models.pacing.balanced": "Zrównoważony — Płynne przeglądanie i cichsze wentylatory (Zalecane)",
+  "models.pacing.quiet": "Cichy — Dodatkowe chłodzenie GPU dla najniższego hałasu",
+  "models.pacing.off": "Wyłączony — Maksymalna szybkość (WebGPU bez ograniczeń)",
   "models.chooseModeTitle": "Wybierz tryb Inteligentnej AI",
   "models.installedSwitchHint": "Zainstalowane modele przełączają się lokalnie bez ponownego pobierania",
   "models.cpuNoticeLead": "Wykryto urządzenie tylko z CPU (WebGPU niedostępne):",
@@ -343,7 +348,7 @@
   "logs.stats.cacheHitRate": "Trafienia pamięci podręcznej",
   "logs.stats.avgLatency": "Śr. opóźnienie",
   "logs.diag.title": "Logowanie diagnostyczne i eksport",
-  "logs.diag.recording": "Nagrywanie · {count} zdarzeń",
+  "logs.diag.recording": "Nagrywanie · {count} / {max} zdarzeń",
   "logs.diag.paused": "Wstrzymano",
   "logs.diag.desc": "Rejestruje lokalnie na tym urządzeniu konfigurację modeli AI, status WebGPU/WASM, oceny metadanych i klatek kluczowych Krok 1/2, kategorie YouTube, sprawdzenia napisów/klatek, zdarzenia DOM i błędy, aby umożliwić eksport ustrukturyzowanego raportu.",
   "logs.diag.toggleTitle": "Przełącz lokalne logowanie diagnostyczne",
@@ -401,5 +406,6 @@
   "logs.activity.colMatchedBy": "Dopasowane przez",
   "logs.activity.colScore": "Wynik",
   "logs.activity.extraRulesTitle": "{count} reguły tego typu pasowały do tego filmu",
-  "logs.activity.extraRulesMore": "+{count} więcej"
+  "logs.activity.extraRulesMore": "+{count} więcej",
+  "rules.editor.thresholdHint": "Niższy % wyłapuje więcej powiązanych filmów · Wyższy % wymaga bliższych dopasowań (96%+ = tylko dokładne słowa)."
 }

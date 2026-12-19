@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parseYouTubeWatchHtml } from '../../src/background/fetcher';
 import { upgradeCustomCardChannelLink } from '../../src/content/renderers/shelf/custom-card-renderer';
@@ -10,6 +12,7 @@ import {
   sanitizeYouTubeMediaUrl,
   sanitizeYouTubeNavigationUrl,
 } from '../../src/shared/url-safety';
+import { APP_VERSION } from '../../src/shared/version';
 import { detectInitialSiteLocale } from '../../website/src/useSiteLocale';
 
 describe('Security Hardening Regressions', () => {
@@ -218,6 +221,45 @@ describe('Security Hardening Regressions', () => {
 
       upgradeCustomCardChannelLink(cardEl, 'Creator', 'javascript:alert(2)');
       expect(link?.getAttribute('href')).toBe('https://www.youtube.com/@Creator');
+    });
+  });
+
+  describe('CWS extension bundle hardening', () => {
+    it('contains zero external CDN executable URLs and zero unused website-*.js chunks', () => {
+      const cwsDir = path.resolve('dist', `picalu-cws-v${APP_VERSION.replace(/\./g, '_')}`);
+      if (!fs.existsSync(cwsDir)) {
+        return;
+      }
+
+      const forbiddenCdnRe = /cdn\.jsdelivr\.net|unpkg\.com|esm\.sh/i;
+      const walk = (dir: string): string[] => {
+        const files: string[] = [];
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = path.join(dir, entry.name);
+          if (entry.isDirectory()) {
+            files.push(...walk(full));
+          } else if (entry.isFile()) {
+            files.push(full);
+          }
+        }
+        return files;
+      };
+
+      for (const filePath of walk(cwsDir)) {
+        if (!/\.(js|mjs|html)$/i.test(filePath)) continue;
+        const contents = fs.readFileSync(filePath, 'utf8');
+        expect(contents, `Unexpected remote CDN URL in ${path.relative(process.cwd(), filePath)}`).not.toMatch(
+          forbiddenCdnRe
+        );
+      }
+
+      const assetsDir = path.join(cwsDir, 'assets');
+      if (fs.existsSync(assetsDir)) {
+        const websiteChunks = fs
+          .readdirSync(assetsDir)
+          .filter((name) => /^website-.*\.js$/.test(name));
+        expect(websiteChunks).toEqual([]);
+      }
     });
   });
 });

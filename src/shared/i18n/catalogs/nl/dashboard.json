@@ -270,6 +270,11 @@
   "models.activeModelDesc": "Schakel direct tussen geïnstalleerde modellen of download een andere modus.",
   "models.useSmartAiLabel": "Slimme AI-begrip gebruiken",
   "models.useSmartAiDesc": "Schakel uit als je alleen eenvoudige exacte woordherkenning wilt.",
+  "models.pacing.label": "GPU-achtergronddosering",
+  "models.pacing.desc": "Voegt korte, onderbreekbare pauzes toe tussen WebGPU-achtergrondscans om GPU-ventilatorpieken te verminderen. Zichtbare kaarten, gecachte video’s en de Sandbox blijven snel.",
+  "models.pacing.balanced": "Gebalanceerd — Soepel bladeren en stillere ventilatoren (Aanbevolen)",
+  "models.pacing.quiet": "Stil — Extra GPU-koeling voor minimaal ventilatorgeluid",
+  "models.pacing.off": "Uit — Maximale snelheid (ongedrosselde WebGPU)",
   "models.chooseModeTitle": "Kies Slimme AI-modus",
   "models.installedSwitchHint": "Geïnstalleerde modellen wisselen lokaal zonder opnieuw te downloaden",
   "models.cpuNoticeLead": "Alleen-CPU-apparaat gedetecteerd (WebGPU niet beschikbaar):",
@@ -343,7 +348,7 @@
   "logs.stats.cacheHitRate": "Cache-trefpercentage",
   "logs.stats.avgLatency": "Gem. vertraging",
   "logs.diag.title": "Diagnoselogging & export",
-  "logs.diag.recording": "Opnemen · {count} gebeurtenissen",
+  "logs.diag.recording": "Opnemen · {count} / {max} gebeurtenissen",
   "logs.diag.paused": "Gepauzeerd",
   "logs.diag.desc": "Legt lokale AI-modelinstallatie, WebGPU/WASM-status, Pass 1/2 metadata- & keyframescores, YouTube-categorieën, ondertitel-/framecontroles, DOM-gebeurtenissen en fouten lokaal vast zodat je een gestructureerd diagnoserapport kunt exporteren.",
   "logs.diag.toggleTitle": "Lokale diagnoselogging in-/uitschakelen",
@@ -401,5 +406,6 @@
   "logs.activity.colMatchedBy": "Gematcht door",
   "logs.activity.colScore": "Score",
   "logs.activity.extraRulesTitle": "{count} regels van dit type kwamen overeen met deze video",
-  "logs.activity.extraRulesMore": "+{count} meer"
+  "logs.activity.extraRulesMore": "+{count} meer",
+  "rules.editor.thresholdHint": "Lager % pakt meer verwante video’s · Hoger % vereist strengere overeenkomsten (96%+ = alleen exacte woorden)."
 }

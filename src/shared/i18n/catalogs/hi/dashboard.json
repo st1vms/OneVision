@@ -270,6 +270,11 @@
   "models.activeModelDesc": "इंस्टॉल किए गए मॉडलों के बीच तुरंत स्विच करें या दूसरा मोड डाउनलोड करें।",
   "models.useSmartAiLabel": "स्मार्ट AI समझ का उपयोग करें",
   "models.useSmartAiDesc": "यदि आप केवल सरल सटीक-शब्द मिलान चाहते हैं तो बंद करें।",
+  "models.pacing.label": "GPU बैकग्राउंड पेसिंग",
+  "models.pacing.desc": "GPU पंखे के अचानक तेज़ होने को कम करने के लिए WebGPU बैकग्राउंड स्कैन के बीच छोटे, रोके जा सकने वाले विराम जोड़ता है। दिख रहे कार्ड, कैश्ड वीडियो और लाइव सैंडबॉक्स तेज़ बने रहते हैं।",
+  "models.pacing.balanced": "संतुलित — सुचारु ब्राउज़िंग और शांत पंखे (अनुशंसित)",
+  "models.pacing.quiet": "शांत — सबसे कम पंखे की आवाज़ के लिए अतिरिक्त GPU कूलडाउन",
+  "models.pacing.off": "बंद — अधिकतम गति (बिना सीमा वाला WebGPU)",
   "models.chooseModeTitle": "स्मार्ट AI मोड चुनें",
   "models.installedSwitchHint": "इंस्टॉल किए गए मॉडल दोबारा डाउनलोड किए बिना स्थानीय रूप से स्विच होते हैं",
   "models.cpuNoticeLead": "केवल-CPU डिवाइस मिला (WebGPU अनुपलब्ध):",
@@ -343,7 +348,7 @@
   "logs.stats.cacheHitRate": "कैश हिट दर",
   "logs.stats.avgLatency": "औसत विलंबता",
   "logs.diag.title": "डायग्नोस्टिक लॉगिंग और निर्यात",
-  "logs.diag.recording": "रिकॉर्ड हो रहा है · {count} घटनाएँ",
+  "logs.diag.recording": "रिकॉर्ड हो रहा है · {count} / {max} घटनाएँ",
   "logs.diag.paused": "रोका गया",
   "logs.diag.desc": "स्थानीय AI मॉडल सेटअप, WebGPU/WASM स्थिति, पास 1/2 मेटाडेटा और कीफ़्रेम स्कोरिंग, YouTube श्रेणियाँ, कैप्शन/फ़्रेम जाँच, DOM घटनाएँ और त्रुटियाँ इस डिवाइस पर स्थानीय रूप से रिकॉर्ड करता है ताकि आप एक संरचित समस्या निवारण बंडल निर्यात कर सकें।",
   "logs.diag.toggleTitle": "स्थानीय डायग्नोस्टिक लॉगिंग चालू/बंद करें",
@@ -401,5 +406,6 @@
   "logs.activity.colMatchedBy": "मिलान स्रोत",
   "logs.activity.colScore": "स्कोर",
   "logs.activity.extraRulesTitle": "इस प्रकार के {count} नियम इस वीडियो से मेल खाए",
-  "logs.activity.extraRulesMore": "+{count} और"
+  "logs.activity.extraRulesMore": "+{count} और",
+  "rules.editor.thresholdHint": "कम % अधिक संबंधित वीडियो पकड़ता है · अधिक % अधिक सटीक मिलान चाहता है (96%+ = केवल सटीक शब्द)।"
 }

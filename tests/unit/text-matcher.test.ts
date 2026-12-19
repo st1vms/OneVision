@@ -121,13 +121,14 @@ describe('Multilingual Stage 0 Text Matcher', () => {
     expect(normalizeThreshold(Number.NaN)).toBe(0.7);
     expect(SENSITIVITY_PRESETS.find((p) => p.key === 'balanced')?.value).toBe(0.7);
     expect(SENSITIVITY_PRESETS.find((p) => p.key === 'strict')?.value).toBe(0.85);
-    expect(SENSITIVITY_PRESETS.find((p) => p.key === 'broad')?.value).toBe(0.52);
+    expect(SENSITIVITY_PRESETS.find((p) => p.key === 'broad')?.value).toBe(0.58);
 
-    // Preset mapping covers both new (70%/85%) and legacy (65%/80%) saved rules cleanly
+    // Preset mapping covers both new (58%/70%/85%) and legacy (52%/65%/80%) saved rules cleanly
     expect(getSensitivityPresetKey(0.85)).toBe('strict');
     expect(getSensitivityPresetKey(0.8)).toBe('strict');
     expect(getSensitivityPresetKey(0.7)).toBe('balanced');
     expect(getSensitivityPresetKey(0.65)).toBe('balanced');
+    expect(getSensitivityPresetKey(0.58)).toBe('broad');
     expect(getSensitivityPresetKey(0.52)).toBe('broad');
 
     expect(meetsThreshold(0.7, 0.7)).toBe(true);

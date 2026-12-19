@@ -188,7 +188,7 @@ describe('Popup Rule Threshold Picker', () => {
     expect(spoilersBalanced.getAttribute('aria-pressed')).toBe('true');
     expect(cookingStrict.getAttribute('aria-pressed')).toBe('true');
 
-    // Click "Broad" on Spoilers -> persists 0.52 for Spoilers without changing Cooking
+    // Click "Broad" on Spoilers -> persists 0.58 for Spoilers without changing Cooking
     const spoilersBroad = [...spoilersGroup.querySelectorAll('button')].find(
       (b) => b.textContent === 'Broad'
     )!;
@@ -198,7 +198,7 @@ describe('Popup Rule Threshold Picker', () => {
     });
 
     const rulesAfterClick = store[STORAGE_KEYS.RULES] as Rule[];
-    expect(rulesAfterClick.find((r) => r.id === r1.id)?.threshold).toBe(0.52);
+    expect(rulesAfterClick.find((r) => r.id === r1.id)?.threshold).toBe(0.58);
     expect(rulesAfterClick.find((r) => r.id === r2.id)?.threshold).toBe(0.85);
 
     // Click "Balanced" on Spoilers -> persists 0.70
@@ -1419,6 +1419,53 @@ describe('Popup Rule Threshold Picker', () => {
       const refreshedCards = [...container.querySelectorAll<HTMLElement>('#popup-panel-my-rules .rule-row')];
       const refreshedMusicCard = refreshedCards.find((c) => c.textContent?.includes('Music'))!;
       expect(refreshedMusicCard.querySelector('.rule-visual-auto-banner')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('defers threshold slider commits until release while dragging and shows direction hints in Advanced mode', async () => {
+    vi.useFakeTimers();
+    try {
+      const r1 = createNewRule({ name: 'Cooking', type: 'filter', keywords: ['cooking'], threshold: 0.7 });
+      const { store, chromeMock } = createMockChrome([r1], true);
+
+      root = createRoot(container);
+      await act(async () => {
+        root!.render(React.createElement(PopupApp));
+      });
+      await act(async () => {
+        await Promise.resolve();
+      });
+
+      const slider = container.querySelector<HTMLInputElement>('input[aria-label="Cooking threshold"]')!;
+      expect(slider).not.toBeNull();
+      const hint = slider.closest('.threshold-picker')?.querySelector('.threshold-slider-hint');
+      expect(hint?.textContent).toContain('Broader');
+      expect(hint?.textContent).toContain('Stricter');
+
+      const setCallsBefore = chromeMock.storage.local.set.mock.calls.length;
+
+      // Pointer drag: multiple slider updates + >600ms elapsed must NOT persist mid-drag
+      await act(async () => {
+        slider.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+        setInputValue(slider, '0.82');
+        vi.advanceTimersByTime(300);
+        setInputValue(slider, '0.91');
+        vi.advanceTimersByTime(600);
+        await Promise.resolve();
+      });
+      expect(slider.parentElement?.textContent).toContain('91%');
+      expect(chromeMock.storage.local.set.mock.calls.length).toBe(setCallsBefore);
+
+      // Releasing pointer commits once with the final value
+      await act(async () => {
+        slider.dispatchEvent(new Event('pointerup', { bubbles: true }));
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+      expect(chromeMock.storage.local.set.mock.calls.length).toBe(setCallsBefore + 1);
+      expect((store[STORAGE_KEYS.RULES] as Rule[])[0].threshold).toBe(0.91);
     } finally {
       vi.useRealTimers();
     }

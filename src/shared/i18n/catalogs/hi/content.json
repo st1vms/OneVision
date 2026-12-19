@@ -9,7 +9,7 @@
   "mask.blockedByRulePct": "नियम द्वारा अवरुद्ध: {rules} ({pct}% मिलान)",
   "mask.hiddenBy": "छिपाने का नियम: {rules}",
   "mask.adPill": "विज्ञापन · {ruleName}",
-  "mask.hideAgainBtn": "छिपाएँ",
+  "mask.hideAgainBtn": "फिर से छिपाएँ",
   "mask.hideAgainAria": "वीडियो फिर से छिपाएँ ({rules})",
   "mask.hideAgainTitle": "फिर से छिपाएँ ({rules})",
   "shelf.titleForYou": "आपके लिए हाइलाइट किए गए",
@@ -61,5 +61,6 @@
   "watch.pausedBy": "नियम द्वारा रोका गया: {ruleName}",
   "watch.reasonFormat": "{heading} · {modality} ({pct}% विश्वास)",
   "watch.reasonPrefix": "कारण: {excerpt}",
-  "watch.continue": "देखना जारी रखें (रीलोड होने तक हटाएँ)"
+  "watch.continue": "देखना जारी रखें (रीलोड होने तक हटाएँ)",
+  "mask.revealedBadge": "दिखाया गया"
 }

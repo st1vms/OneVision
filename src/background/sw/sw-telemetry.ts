@@ -247,6 +247,7 @@ export async function loadInitialState(): Promise<void> {
           enabledRuleCount: rules.filter((r) => r.enabled).length,
           modelPack: settings.modelPack,
           backendPreference: settings.backendPreference,
+          gpuPacingMode: settings.gpuPacingMode,
           aiEnabled: settings.aiEnabled,
           masterEnabled: settings.masterEnabled,
           hideShortsAds: settings.hideShortsAds,

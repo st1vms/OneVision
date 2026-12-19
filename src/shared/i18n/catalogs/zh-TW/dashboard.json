@@ -270,6 +270,11 @@
   "models.activeModelDesc": "在已安裝的模型之間即時切換，或下載其他模式。",
   "models.useSmartAiLabel": "使用智慧 AI 語意理解",
   "models.useSmartAiDesc": "如果您只想要單純的精確字詞比對，請關閉此項。",
+  "models.pacing.label": "GPU 背景節奏控制",
+  "models.pacing.desc": "在 WebGPU 背景掃描之間加入短暫且可中斷的停頓，以減少 GPU 風扇突然加速。可見卡片、快取影片與即時規則沙盒仍保持高速。",
+  "models.pacing.balanced": "均衡 — 流暢瀏覽且風扇更安靜（建議）",
+  "models.pacing.quiet": "安靜 — 額外 GPU 冷卻以降低風扇噪音",
+  "models.pacing.off": "關閉 — 最高速度（不限速 WebGPU）",
   "models.chooseModeTitle": "選擇智慧 AI 模式",
   "models.installedSwitchHint": "已安裝的模型可於本機切換，無需重新下載",
   "models.cpuNoticeLead": "偵測到純 CPU 裝置（無法使用 WebGPU）：",
@@ -343,7 +348,7 @@
   "logs.stats.cacheHitRate": "快取命中率",
   "logs.stats.avgLatency": "平均延遲",
   "logs.diag.title": "診斷日誌與匯出",
-  "logs.diag.recording": "記錄中 · {count} 筆事件",
+  "logs.diag.recording": "記錄中 · {count} / {max} 筆事件",
   "logs.diag.paused": "已暫停",
   "logs.diag.desc": "於本裝置本機端記錄 AI 模型設定、WebGPU/WASM 狀態、第 1/2 階段中繼資料與關鍵畫格評分、YouTube 分類、字幕/畫格檢查、DOM 事件與錯誤，方便您匯出結構化的疑難排解封包。",
   "logs.diag.toggleTitle": "切換本機診斷日誌記錄",
@@ -401,5 +406,6 @@
   "logs.activity.colMatchedBy": "比對依據",
   "logs.activity.colScore": "分數",
   "logs.activity.extraRulesTitle": "此類型共有 {count} 項規則符合此影片",
-  "logs.activity.extraRulesMore": "另有 +{count} 項"
+  "logs.activity.extraRulesMore": "另有 +{count} 項",
+  "rules.editor.thresholdHint": "較低 % 擷取更多相關影片 · 較高 % 要求更嚴格符合（96%+ 僅限精確詞）。"
 }

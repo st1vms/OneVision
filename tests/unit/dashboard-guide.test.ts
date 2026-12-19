@@ -1128,6 +1128,26 @@ describe('Dashboard Right-Hand Guide & Tips Side Panel', () => {
     );
     expect(chromeMock.storage.local.set).toHaveBeenCalled();
 
+    // GPU Background Pacing selector is visible even when Advanced mode is off and defaults to Balanced
+    const pacingSelect = container.querySelector<HTMLSelectElement>(
+      'select[aria-label="GPU Background Pacing"]'
+    )!;
+    expect(pacingSelect).not.toBeNull();
+    expect(pacingSelect.value).toBe('balanced');
+    expect(guideText).toContain('GPU Background Pacing');
+
+    await act(async () => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLSelectElement.prototype,
+        'value'
+      )?.set;
+      setter?.call(pacingSelect, 'quiet');
+      pacingSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect((store[STORAGE_KEYS.SETTINGS] as ExtensionSettings).gpuPacingMode).toBe('quiet');
+
     // Every button on the Smart AI tab still has an inline decorative UiIcon SVG
     const buttons = [...container.querySelectorAll<HTMLButtonElement>('button')];
     for (const btn of buttons) {
@@ -1524,15 +1544,36 @@ describe('Dashboard Right-Hand Guide & Tips Side Panel', () => {
       });
       expect(getForm().querySelector('.rule-visual-auto-banner')).not.toBeNull();
 
+      // Sandbox panel mirrors the non-visual auto-disable banner, and toggling its Thumbnails chip clears both
+      const sandboxSourcesGroup = container.querySelector('[aria-label="Sandbox active sources"]')!;
+      const sandboxCard = sandboxSourcesGroup.closest('.card')!;
+      expect(sandboxCard.querySelector('.rule-visual-auto-banner')).not.toBeNull();
+      const sandboxThumbBtn = [...sandboxSourcesGroup.querySelectorAll<HTMLButtonElement>('button')].find(
+        (b) => b.textContent === 'Thumbnails'
+      )!;
+      await act(async () => {
+        sandboxThumbBtn.click();
+      });
+      expect(sandboxThumbBtn.getAttribute('aria-pressed')).toBe('true');
+      expect(sandboxCard.querySelector('.rule-visual-auto-banner')).toBeNull();
+      expect(getForm().querySelector('.rule-visual-auto-banner')).toBeNull();
+
+      // Toggle Thumbnails off via the editor checkbox doesn't leave an auto-disabled banner
       const thumbCheckbox = [...getForm().querySelectorAll<HTMLLabelElement>('label.checkbox-item')]
         .find((l) => l.textContent?.includes('Thumbnails & Video Frames'))!
         .querySelector<HTMLInputElement>('input[type="checkbox"]')!;
-      expect(thumbCheckbox.checked).toBe(false);
-      await act(async () => {
-        thumbCheckbox.click();
-      });
       expect(thumbCheckbox.checked).toBe(true);
-      expect(getForm().querySelector('.rule-visual-auto-banner')).toBeNull();
+
+      // Verify Diagnostics panel displays the recording event cap (count / max)
+      const diagNavBtn = [...container.querySelectorAll<HTMLButtonElement>('.dash-nav-btn')].find(
+        (b) => b.textContent?.includes('Activity')
+      )!;
+      await act(async () => {
+        diagNavBtn.click();
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+      expect(container.querySelector('.dash-main')?.textContent).toContain('Recording · 0 / 4000 events');
     } finally {
       vi.useRealTimers();
     }

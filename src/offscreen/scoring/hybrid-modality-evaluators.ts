@@ -687,6 +687,12 @@ export function evaluateDescriptionAndTagsStage(params: {
           : descExternalCorroboration !== null && descExternalCorroboration < 0.48
             ? Math.min(0.76, rawDescSemScore * 0.86)
             : Math.min(0.85, rawDescSemScore);
+      const hasStrongNsfwDescCorr = Boolean(
+        bestDescDet || (descExternalCorroboration !== null && descExternalCorroboration >= 0.5)
+      );
+      if (isNsfwBuiltIn && !hasStrongNsfwDescCorr) {
+        descSemScore = Math.min(0.62, descSemScore * 0.72);
+      }
       if (musicEvidence && isGenericMusicKeyword(descKw) && !musicEvidence.canTrustDescMatch) {
         descSemScore = Math.min(0.48, descSemScore * 0.65);
       }
@@ -709,6 +715,12 @@ export function evaluateDescriptionAndTagsStage(params: {
             : Math.min(0.76, rawTagsSemScore * 0.86);
       } else if (tagCorroboration !== null && tagCorroboration < 0.48) {
         tagSemScore = Math.min(0.76, rawTagsSemScore * 0.86);
+      }
+      const hasStrongNsfwTagCorr = Boolean(
+        bestDescDet || (descExternalCorroboration !== null && descExternalCorroboration >= 0.5)
+      );
+      if (isNsfwBuiltIn && !hasStrongNsfwTagCorr) {
+        tagSemScore = Math.min(0.62, tagSemScore * 0.72);
       }
       if (musicEvidence && isGenericMusicKeyword(tagKw) && !musicEvidence.canTrustTagMatch) {
         tagSemScore = Math.min(0.46, tagSemScore * 0.58);
@@ -865,6 +877,14 @@ export function evaluateCardCaptionsStage(params: {
       capSemScore = Math.min(0.76, rawCaptionSemScore * 0.88);
     } else {
       capSemScore = Math.min(0.64, rawCaptionSemScore * 0.8);
+    }
+
+    const hasStrongNsfwCapCorr = Boolean(
+      (captionExternalCorroboration !== null && captionExternalCorroboration >= 0.5) ||
+        (supportingCaptionChunkCount >= 2 && rawCaptionSemScore >= 0.82)
+    );
+    if (isNsfwBuiltIn && !hasStrongNsfwCapCorr) {
+      capSemScore = Math.min(0.62, capSemScore * 0.72);
     }
 
     if (

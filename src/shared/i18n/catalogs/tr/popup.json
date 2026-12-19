@@ -91,5 +91,7 @@
   "builtin.visionNote": "18+ işaretleri ve metin şu an etkin — küçük resimleri ve İzleme karelerini de taramak için Kontrol Paneli'nde Görsel Akıllı YZ'yi etkinleştirin.",
   "footer.advancedMode": "Gelişmiş mod",
   "footer.githubTitle": "Picalu GitHub deposunu aç",
-  "footer.issuesTitle": "GitHub Issues üzerinde hata bildir"
+  "footer.issuesTitle": "GitHub Issues üzerinde hata bildir",
+  "threshold.hintBroader": "Daha geniş (daha fazla eşleşme)",
+  "threshold.hintStricter": "Daha katı (daha az eşleşme)"
 }

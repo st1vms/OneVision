@@ -270,6 +270,11 @@
   "models.activeModelDesc": "Passa istantaneamente tra i modelli installati o scarica un'altra modalità.",
   "models.useSmartAiLabel": "Usa comprensione IA Smart",
   "models.useSmartAiDesc": "Disattiva se desideri solo una semplice corrispondenza esatta delle parole.",
+  "models.pacing.label": "Ritmo GPU in background",
+  "models.pacing.desc": "Aggiunge brevi pause interrompibili tra le scansioni WebGPU in background per ridurre i picchi delle ventole della GPU. Schede visibili, video nella cache e Sandbox restano veloci.",
+  "models.pacing.balanced": "Bilanciato — Navigazione fluida e ventole più silenziose (Consigliato)",
+  "models.pacing.quiet": "Silenzioso — Raffreddamento GPU extra per minimo rumore",
+  "models.pacing.off": "Disattivato — Velocità massima (WebGPU senza pause)",
   "models.chooseModeTitle": "Scegli modalità IA Smart",
   "models.installedSwitchHint": "I modelli installati si alternano localmente senza riscaricare",
   "models.cpuNoticeLead": "Rilevato dispositivo solo CPU (WebGPU non disponibile):",
@@ -343,7 +348,7 @@
   "logs.stats.cacheHitRate": "Tasso cache hit",
   "logs.stats.avgLatency": "Latenza media",
   "logs.diag.title": "Registrazione ed esportazione diagnostica",
-  "logs.diag.recording": "Registrazione attiva · {count} eventi",
+  "logs.diag.recording": "Registrazione attiva · {count} / {max} eventi",
   "logs.diag.paused": "In pausa",
   "logs.diag.desc": "Registra localmente su questo dispositivo la configurazione del modello IA, stato WebGPU/WASM, punteggi metadati e fotogrammi chiave Passo 1/2, categorie YouTube, controlli sottotitoli/fotogrammi, eventi DOM ed errori per esportare un report tecnico strutturato.",
   "logs.diag.toggleTitle": "Attiva/disattiva registrazione diagnostica locale",
@@ -401,5 +406,6 @@
   "logs.activity.colMatchedBy": "Rilevato da",
   "logs.activity.colScore": "Punteggio",
   "logs.activity.extraRulesTitle": "{count} regole di questo tipo corrispondono a questo video",
-  "logs.activity.extraRulesMore": "+{count} altre"
+  "logs.activity.extraRulesMore": "+{count} altre",
+  "rules.editor.thresholdHint": "% più bassa cattura più video correlati · % più alta richiede corrispondenze più vicine (96%+ = solo parole esatte)."
 }

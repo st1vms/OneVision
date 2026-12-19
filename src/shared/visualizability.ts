@@ -26,7 +26,7 @@ export const VISUALIZABILITY_VISUAL_PROMPTS: readonly string[] = [
   'woodworking, tools, furniture, architecture, building',
   'robots, smartphone, camera, drone, computer hardware',
   'monster, zombie, clown, blood, medical needle, horror',
-  'city skyline, landmark, country travel, scenery',
+  'travel, vacation, tourist destination, city skyline, landmark, scenery',
 ];
 
 /**

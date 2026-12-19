@@ -61,5 +61,6 @@
   "watch.pausedBy": "규칙에 의해 일시 중지됨: {ruleName}",
   "watch.reasonFormat": "{heading} · {modality} (신뢰도 {pct}%)",
   "watch.reasonPrefix": "사유: {excerpt}",
-  "watch.continue": "계속 시청하기(새로고침 전까지 해제)"
+  "watch.continue": "계속 시청하기(새로고침 전까지 해제)",
+  "mask.revealedBadge": "표시됨"
 }

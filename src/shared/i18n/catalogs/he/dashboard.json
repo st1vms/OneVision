@@ -270,6 +270,11 @@
   "models.activeModelDesc": "עברו מיד בין מודלים מותקנים או הורידו מצב אחר.",
   "models.useSmartAiLabel": "שימוש בהבנת AI חכם",
   "models.useSmartAiDesc": "כבו אם אתם מעדיפים התאמת מילים מדויקת ופשוטה בלבד.",
+  "models.pacing.label": "ויסות GPU ברקע",
+  "models.pacing.desc": "מוסיף הפסקות קצרות וניתנות לביטול בין סריקות רקע של WebGPU כדי להפחית קפיצות של מאווררי ה-GPU. כרטיסים גלויים, סרטונים במטמון וארגז החול נשארים מהירים.",
+  "models.pacing.balanced": "מאוזן — גלישה חלקה ומאווררים שקטים יותר (מומלץ)",
+  "models.pacing.quiet": "שקט — צינון GPU נוסף לרעש מאווררים מינימלי",
+  "models.pacing.off": "כבוי — מהירות מרבית (WebGPU ללא האטה)",
   "models.chooseModeTitle": "בחירת מצב AI חכם",
   "models.installedSwitchHint": "מודלים מותקנים מתחלפים מקומית ללא הורדה מחדש",
   "models.cpuNoticeLead": "זוהה מכשיר מעבד בלבד (WebGPU אינו זמין):",
@@ -343,7 +348,7 @@
   "logs.stats.cacheHitRate": "שיעור פגיעות במטמון",
   "logs.stats.avgLatency": "השהיה ממוצעת",
   "logs.diag.title": "תיעוד אבחון וייצוא",
-  "logs.diag.recording": "מתעד · {count} אירועים",
+  "logs.diag.recording": "מתעד · {count} / {max} אירועים",
   "logs.diag.paused": "מושהה",
   "logs.diag.desc": "מתעד מקומית במכשיר זה הגדרת מודלי AI מקומיים, מצב WebGPU/WASM, ניקוד מטא-נתונים ופריימי מפתח שלב 1/2, קטגוריות YouTube, בדיקות כתוביות/פריימים, אירועי DOM ושגיאות כדי שתוכלו לייצא חבילת אבחון מסודרת.",
   "logs.diag.toggleTitle": "הפעלה/כיבוי של תיעוד אבחון מקומי",
@@ -401,5 +406,6 @@
   "logs.activity.colMatchedBy": "הותאם לפי",
   "logs.activity.colScore": "ציון",
   "logs.activity.extraRulesTitle": "{count} כללים מסוג זה התאימו לסרטון זה",
-  "logs.activity.extraRulesMore": "+{count} נוספים"
+  "logs.activity.extraRulesMore": "+{count} נוספים",
+  "rules.editor.thresholdHint": "% נמוך יותר תופס יותר סרטונים קשורים · % גבוה יותר דורש התאמות מדויקות יותר (96%+ = מילים מדויקות בלבד)."
 }

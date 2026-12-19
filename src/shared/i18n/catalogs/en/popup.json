@@ -91,5 +91,7 @@
   "builtin.visionNote": "18+ flags & text active now — enable Visual Smart AI in Dashboard to also screen thumbnails & Watch frames.",
   "footer.advancedMode": "Advanced mode",
   "footer.githubTitle": "Open Picalu GitHub repository",
-  "footer.issuesTitle": "Report a bug on GitHub Issues"
+  "footer.issuesTitle": "Report a bug on GitHub Issues",
+  "threshold.hintBroader": "Broader (more matches)",
+  "threshold.hintStricter": "Stricter (fewer matches)"
 }

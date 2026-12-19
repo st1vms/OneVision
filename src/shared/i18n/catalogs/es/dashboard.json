@@ -270,6 +270,11 @@
   "models.activeModelDesc": "Cambia al instante entre modelos instalados o descarga otro modo.",
   "models.useSmartAiLabel": "Usar comprensión por IA inteligente",
   "models.useSmartAiDesc": "Desactívalo si solo quieres coincidencia simple por palabras exactas.",
+  "models.pacing.label": "Regulación en segundo plano de GPU",
+  "models.pacing.desc": "Añade breves pausas interrumpibles entre análisis de fondo con WebGPU para reducir los picos de ventilador de la GPU. Las tarjetas visibles, los videos en caché y el banco de pruebas siguen siendo rápidos.",
+  "models.pacing.balanced": "Equilibrado — Navegación fluida y ventiladores más silenciosos (Recomendado)",
+  "models.pacing.quiet": "Silencioso — Enfriamiento adicional de GPU para mínimo ruido",
+  "models.pacing.off": "Desactivado — Velocidad máxima (WebGPU sin límite)",
   "models.chooseModeTitle": "Elegir modo de IA inteligente",
   "models.installedSwitchHint": "Los modelos instalados cambian localmente sin volver a descargarse",
   "models.cpuNoticeLead": "Dispositivo solo con CPU detectado (WebGPU no disponible):",
@@ -343,7 +348,7 @@
   "logs.stats.cacheHitRate": "Tasa de aciertos de caché",
   "logs.stats.avgLatency": "Latencia media",
   "logs.diag.title": "Registro de diagnóstico y exportación",
-  "logs.diag.recording": "Grabando · {count} eventos",
+  "logs.diag.recording": "Grabando · {count} / {max} eventos",
   "logs.diag.paused": "En pausa",
   "logs.diag.desc": "Registra localmente en este dispositivo la configuración de modelos de IA, el estado de WebGPU/WASM, las puntuaciones de fase 1/2 de metadatos y fotogramas clave, categorías de YouTube, comprobaciones de subtítulos/fotogramas, eventos del DOM y errores para que puedas exportar un paquete estructurado de soporte.",
   "logs.diag.toggleTitle": "Activar o desactivar el registro de diagnóstico local",
@@ -401,5 +406,6 @@
   "logs.activity.colMatchedBy": "Coincidencia por",
   "logs.activity.colScore": "Puntuación",
   "logs.activity.extraRulesTitle": "{count} reglas de este tipo coincidieron con este vídeo",
-  "logs.activity.extraRulesMore": "+{count} más"
+  "logs.activity.extraRulesMore": "+{count} más",
+  "rules.editor.thresholdHint": "Un % menor capta más videos relacionados · Un % mayor exige coincidencias más exactas (96%+ = solo palabras exactas)."
 }

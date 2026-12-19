@@ -265,6 +265,7 @@ export function RuleEditorCard({
               value={draft.threshold}
               onChange={(e) => setDraft({ ...draft, threshold: parseFloat(e.target.value) })}
             />
+            <span className="field-hint">{t('rules.editor.thresholdHint')}</span>
           </div>
 
           <div className="field">

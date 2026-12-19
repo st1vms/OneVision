@@ -91,5 +91,7 @@
   "builtin.visionNote": "Segnalazioni 18+ e controllo testuale attivi ora — attiva l'IA Smart visiva nella Dashboard per controllare anche miniature e fotogrammi in riproduzione.",
   "footer.advancedMode": "Modalità avanzata",
   "footer.githubTitle": "Apri il repository GitHub di Picalu",
-  "footer.issuesTitle": "Segnala un bug su GitHub Issues"
+  "footer.issuesTitle": "Segnala un bug su GitHub Issues",
+  "threshold.hintBroader": "Più ampio (più corrispondenze)",
+  "threshold.hintStricter": "Più rigoroso (meno corrispondenze)"
 }

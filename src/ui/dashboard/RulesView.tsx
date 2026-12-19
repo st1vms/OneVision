@@ -553,6 +553,7 @@ export function RulesView({
               setDraft((prev) => ({
                 ...prev,
                 modalities: { ...prev.modalities, [key]: !prev.modalities[key] },
+                ...(key === 'visual' ? { visualAutoDisabled: false } : {}),
               }));
             }}
             onRunTest={handleRunTest}

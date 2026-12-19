@@ -295,10 +295,18 @@ function computeRevealedSignature(options: RevealedBlockedOptions): string {
   return `${getContentLocale()}|${options.variant ?? 'card'}|${options.skipOutline ? 1 : 0}|${options.skipFilterPills ? 1 : 0}|${filterSig}`;
 }
 
+function createRevealedStatusPill(): HTMLSpanElement {
+  const pill = document.createElement('span');
+  pill.className = 'ytai-revealed-status-pill';
+  pill.setAttribute('data-ytai-role', 'revealed-status-pill');
+  pill.textContent = tc('mask.revealedBadge');
+  return pill;
+}
+
 /**
- * Renders the coherent revealed-blocked visual state: a rose filter highlight echoing
- * highlighted cards, matched Hide-rule pills with tooltips, and a top-right "⊘ Hide" chip
- * button allowing the user to immediately re-mask the video.
+ * Renders the coherent revealed-blocked visual state: a dashed rose filter outline echoing
+ * highlighted cards, a "Revealed" status badge + matched Hide-rule pills with tooltips, and a
+ * top-right "Hide again" chip button allowing the user to immediately re-mask the video.
  */
 export function applyRevealedBlockedState(
   host: HTMLElement,
@@ -340,6 +348,7 @@ export function applyRevealedBlockedState(
       const pillsWrap = document.createElement('div');
       pillsWrap.className = 'ytai-revealed-pills';
       pillsWrap.setAttribute('data-ytai-role', 'revealed-filter-pills');
+      pillsWrap.appendChild(createRevealedStatusPill());
       for (const f of matchedFilters) {
         pillsWrap.appendChild(createFilterRulePill(f));
       }
@@ -357,6 +366,7 @@ export function applyRevealedBlockedState(
     pillsWrap.className =
       variant === 'compact' ? 'ytai-revealed-pills ytai-revealed-pills--compact' : 'ytai-revealed-pills';
     pillsWrap.setAttribute('data-ytai-role', 'revealed-filter-pills');
+    pillsWrap.appendChild(createRevealedStatusPill());
     for (const f of matchedFilters) {
       pillsWrap.appendChild(createFilterRulePill(f));
     }

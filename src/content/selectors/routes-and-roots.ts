@@ -24,6 +24,7 @@ export const YT_SELECTORS = {
     'ytd-watch-card-compact-video-renderer',
     'yt-lockup-view-model',
     'ytm-shorts-lockup-view-model',
+    'ytm-shorts-lockup-view-model-v2',
     'ytd-reel-item-renderer',
   ].join(', '),
   feedSponsoredCards: [
@@ -42,6 +43,7 @@ export const YT_SELECTORS = {
     'ytd-video-renderer',
     'yt-lockup-view-model',
     'ytm-shorts-lockup-view-model',
+    'ytm-shorts-lockup-view-model-v2',
     'ytd-reel-item-renderer',
   ].join(', '),
 
@@ -55,6 +57,7 @@ export const YT_SELECTORS = {
     '#related ytd-rich-item-renderer',
     '#related ytd-video-renderer',
     '#related ytm-shorts-lockup-view-model',
+    '#related ytm-shorts-lockup-view-model-v2',
     '#related ytd-reel-item-renderer',
     'ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer',
     'ytd-watch-next-secondary-results-renderer ytd-compact-radio-renderer',
@@ -63,6 +66,7 @@ export const YT_SELECTORS = {
     'ytd-watch-next-secondary-results-renderer ytd-rich-item-renderer',
     'ytd-watch-next-secondary-results-renderer ytd-video-renderer',
     'ytd-watch-next-secondary-results-renderer ytm-shorts-lockup-view-model',
+    'ytd-watch-next-secondary-results-renderer ytm-shorts-lockup-view-model-v2',
     'ytd-watch-next-secondary-results-renderer ytd-reel-item-renderer',
   ].join(', '),
   sidebarSponsoredCards: [

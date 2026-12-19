@@ -9,7 +9,7 @@
   "mask.blockedByRulePct": "Engelleyen kural: {rules} (%{pct} eşleşme)",
   "mask.hiddenBy": "Gizleyen: {rules}",
   "mask.adPill": "Reklam · {ruleName}",
-  "mask.hideAgainBtn": "Gizle",
+  "mask.hideAgainBtn": "Tekrar gizle",
   "mask.hideAgainAria": "Videoyu tekrar gizle ({rules})",
   "mask.hideAgainTitle": "Tekrar gizle ({rules})",
   "shelf.titleForYou": "Sizin için vurgulananlar",
@@ -61,5 +61,6 @@
   "watch.pausedBy": "Duraklatan kural: {ruleName}",
   "watch.reasonFormat": "{heading} · {modality} (%{pct} güven)",
   "watch.reasonPrefix": "Neden: {excerpt}",
-  "watch.continue": "İzlemeye devam et (sayfa yenilenene kadar kapat)"
+  "watch.continue": "İzlemeye devam et (sayfa yenilenene kadar kapat)",
+  "mask.revealedBadge": "Gösterildi"
 }

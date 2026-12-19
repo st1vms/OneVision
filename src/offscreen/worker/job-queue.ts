@@ -2,6 +2,10 @@ import { mergeStructuredVideoInfo } from '../../shared/description-utils';
 import { compareEvalQueueItems, mergeVisibilityRank } from '../../shared/eval-priority';
 import type { SwToOffscreenMessage } from '../../shared/messages';
 import type { VideoCardInput } from '../../shared/types';
+import {
+  resolveWebGpuBatchLimit,
+  resolveWebGpuPacingDelayMs,
+} from './gpu-pacing';
 import { handleRuleTest } from './rule-sandbox';
 import { processVideoJobBatch } from './video-batch-evaluator';
 import { processVideoCaptionsJob, processVideoVisualJob } from './visual-caption-evaluator';
@@ -153,6 +157,10 @@ export function enqueueJob(job: QueuedJob): void {
           existingJob.enqueueSeq = incomingSeq;
         }
         sortJobQueue();
+        workerState.pacingController.wakeIfHigherPriority(
+          existingJob.priority,
+          workerState.currentSettings.gpuPacingMode
+        );
         void drainQueue();
         return;
       }
@@ -186,6 +194,10 @@ export function enqueueJob(job: QueuedJob): void {
           existingJob.enqueueSeq = incomingSeq;
         }
         sortJobQueue();
+        workerState.pacingController.wakeIfHigherPriority(
+          existingJob.priority,
+          workerState.currentSettings.gpuPacingMode
+        );
         void drainQueue();
         return;
       }
@@ -222,6 +234,10 @@ export function enqueueJob(job: QueuedJob): void {
           existingJob.enqueueSeq = incomingSeq;
         }
         sortJobQueue();
+        workerState.pacingController.wakeIfHigherPriority(
+          existingJob.priority,
+          workerState.currentSettings.gpuPacingMode
+        );
         void drainQueue();
         return;
       }
@@ -230,6 +246,10 @@ export function enqueueJob(job: QueuedJob): void {
 
   queue.push(job);
   sortJobQueue();
+  workerState.pacingController.wakeIfHigherPriority(
+    job.priority,
+    workerState.currentSettings.gpuPacingMode
+  );
 
   // Bound per-tab queued CLIP visual jobs and card caption jobs so scrolling past hundreds of
   // results never builds up a multi-minute off-screen backlog behind the user's current viewport.
@@ -275,7 +295,7 @@ async function processJob(job: QueuedJob): Promise<void> {
       return;
 
     case 'EVALUATE_VIDEO_VISUAL_JOB':
-      await processVideoVisualJob(message);
+      await processVideoVisualJob(message, job.priority);
       return;
 
     case 'EVALUATE_VIDEO_CAPTIONS_JOB':
@@ -307,6 +327,7 @@ export async function drainQueue(): Promise<void> {
       if (next.message.type !== 'TEST_RULE_PREVIEW' && isVideoEvalBlockedByModelLoad()) {
         continue;
       }
+      const webgpuBefore = workerState.webgpuComputeCounter;
       if (next.message.type === 'EVALUATE_VIDEO_JOB') {
         const batch: Array<
           QueuedJob & { message: Extract<SwToOffscreenMessage, { type: 'EVALUATE_VIDEO_JOB' }> }
@@ -328,7 +349,13 @@ export async function drainQueue(): Promise<void> {
                 ? workerState.engine.wasmThreads > 1
                   ? 3
                   : 2
-                : MICRO_BATCH_MAX_JOBS;
+                : workerState.engine?.textBackend === 'webgpu'
+                  ? resolveWebGpuBatchLimit(
+                      workerState.currentSettings.gpuPacingMode,
+                      next.priority,
+                      MICRO_BATCH_MAX_JOBS
+                    )
+                  : MICRO_BATCH_MAX_JOBS;
         while (batch.length < maxBatchJobs && workerState.jobQueue.length > 0) {
           const head = workerState.jobQueue[0];
           if (
@@ -376,8 +403,24 @@ export async function drainQueue(): Promise<void> {
       }
       // Yield a macrotask between batches so high-priority Sandbox previews, cancellations,
       // and rule updates are ingested by self.onmessage immediately without waiting on backlog.
+      // When WebGPU compute ran and more background work remains, apply an interruptible cooldown.
       if (workerState.jobQueue.length > 0) {
-        await new Promise<void>((resolve) => setTimeout(resolve, 0));
+        const didWebGpuCompute = workerState.webgpuComputeCounter > webgpuBefore;
+        const isWebGpuActive =
+          workerState.engine?.backend === 'webgpu' ||
+          workerState.engine?.textBackend === 'webgpu';
+        const nextHead = workerState.jobQueue[0];
+        const delayMs = resolveWebGpuPacingDelayMs({
+          mode: workerState.currentSettings.gpuPacingMode,
+          nextPriority: nextHead.priority,
+          didWebGpuCompute,
+          isWebGpuActive,
+        });
+        if (delayMs > 0) {
+          await workerState.pacingController.sleep(delayMs, nextHead.priority);
+        } else {
+          await new Promise<void>((resolve) => setTimeout(resolve, 0));
+        }
       }
     }
   } finally {

@@ -19,6 +19,7 @@ import type {
   TextCalibrationContext,
   VisualDomainContext,
 } from '../scorer';
+import { PacingController } from './gpu-pacing';
 
 export type WorkerBootMessage = {
   type: 'WORKER_BOOT';
@@ -136,6 +137,8 @@ export const workerState = {
   processingQueue: false,
   completedJobsCount: 0,
   inferenceProgressCounter: 0,
+  webgpuComputeCounter: 0,
+  pacingController: new PacingController(),
   tabJobGeneration: new Map<number, number>(),
   globalJobGeneration: 0,
   // Tracks ruleIds already decisively matched for (tabId, tabGen, ruleSetHash, videoId) so
@@ -179,9 +182,19 @@ export function isVideoEvalBlockedByModelLoad(): boolean {
   });
 }
 
+export function noteEngineCompute(kind: 'text' | 'vision'): void {
+  workerState.inferenceProgressCounter++;
+  if (kind === 'text' && workerState.engine?.textBackend === 'webgpu') {
+    workerState.webgpuComputeCounter++;
+  } else if (kind === 'vision' && workerState.engine?.backend === 'webgpu') {
+    workerState.webgpuComputeCounter++;
+  }
+}
+
 export function purgeVideoEvaluationJobs(): void {
   workerState.globalJobGeneration++;
   workerState.settledRuleIdsByCard.clear();
+  workerState.pacingController.wake();
   for (let i = workerState.jobQueue.length - 1; i >= 0; i--) {
     const t = workerState.jobQueue[i].message.type;
     if (

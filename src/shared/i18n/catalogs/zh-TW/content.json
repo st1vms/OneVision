@@ -61,5 +61,6 @@
   "watch.pausedBy": "已由規則暫停：{ruleName}",
   "watch.reasonFormat": "{heading} · {modality}（信賴度 {pct}%）",
   "watch.reasonPrefix": "原因：{excerpt}",
-  "watch.continue": "繼續觀看（重新載入前不再提示）"
+  "watch.continue": "繼續觀看（重新載入前不再提示）",
+  "mask.revealedBadge": "已顯示"
 }

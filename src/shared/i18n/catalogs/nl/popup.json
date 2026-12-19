@@ -91,5 +91,7 @@
   "builtin.visionNote": "18+-vlaggen & tekstcontrole zijn nu actief — schakel Visuele Slimme AI in via het Dashboard om ook miniaturen & Watch-frames te scannen.",
   "footer.advancedMode": "Geavanceerde modus",
   "footer.githubTitle": "Picalu GitHub-repository openen",
-  "footer.issuesTitle": "Een bug melden op GitHub Issues"
+  "footer.issuesTitle": "Een bug melden op GitHub Issues",
+  "threshold.hintBroader": "Breder (meer overeenkomsten)",
+  "threshold.hintStricter": "Strenger (minder overeenkomsten)"
 }

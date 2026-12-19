@@ -270,6 +270,11 @@
   "models.activeModelDesc": "Yüklü modeller arasında anında geçiş yapın veya başka bir mod indirin.",
   "models.useSmartAiLabel": "Akıllı Yapay Zekâ anlayışını kullan",
   "models.useSmartAiDesc": "Yalnızca basit tam kelime eşleştirmesi istiyorsanız kapatın.",
+  "models.pacing.label": "GPU Arka Plan Zamanlaması",
+  "models.pacing.desc": "GPU fan ani yükselmelerini azaltmak için WebGPU arka plan taramaları arasına kısa, kesilebilir duraklamalar ekler. Görünür kartlar, önbellekteki videolar ve Deneme Alanı hızlı kalır.",
+  "models.pacing.balanced": "Dengeli — Akıcı gezinme ve daha sessiz fanlar (Önerilen)",
+  "models.pacing.quiet": "Sessiz — En düşük fan sesi için ek GPU soğuma süresi",
+  "models.pacing.off": "Kapalı — Maksimum hız (kısıtlamasız WebGPU)",
   "models.chooseModeTitle": "Akıllı Yapay Zekâ Modunu Seçin",
   "models.installedSwitchHint": "Yüklü modeller yeniden indirilmeden yerel olarak değiştirilir",
   "models.cpuNoticeLead": "Yalnızca CPU kullanan cihaz algılandı (WebGPU kullanılamıyor):",
@@ -343,7 +348,7 @@
   "logs.stats.cacheHitRate": "Önbellek İsabet Oranı",
   "logs.stats.avgLatency": "Ort. Gecikme",
   "logs.diag.title": "Tanılama Günlüğü ve Dışa Aktarım",
-  "logs.diag.recording": "Kaydediliyor · {count} olay",
+  "logs.diag.recording": "Kaydediliyor · {count} / {max} olay",
   "logs.diag.paused": "Duraklatıldı",
   "logs.diag.desc": "Yapılandırılmış bir sorun giderme paketi dışa aktarabilmeniz için yerel yapay zekâ model kurulumunu, WebGPU/WASM durumunu, 1./2. Geçiş meta veri ve anahtar kare puanlamasını, YouTube kategorilerini, altyazı/kare kontrollerini, DOM olaylarını ve hataları yerel olarak bu cihazda kaydeder.",
   "logs.diag.toggleTitle": "Yerel tanılama günlüğünü aç/kapat",
@@ -401,5 +406,6 @@
   "logs.activity.colMatchedBy": "Eşleşen",
   "logs.activity.colScore": "Puan",
   "logs.activity.extraRulesTitle": "Bu video ile bu türden {count} kural eşleşti",
-  "logs.activity.extraRulesMore": "+{count} daha"
+  "logs.activity.extraRulesMore": "+{count} daha",
+  "rules.editor.thresholdHint": "Düşük % daha fazla ilgili video yakalar · Yüksek % daha yakın eşleşme ister (96%+ = yalnızca tam kelimeler)."
 }

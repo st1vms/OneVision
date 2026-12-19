@@ -270,6 +270,11 @@
   "models.activeModelDesc": "Switch instantly between installed models or download another mode.",
   "models.useSmartAiLabel": "Use Smart AI understanding",
   "models.useSmartAiDesc": "Turn off if you only want simple exact-word matching.",
+  "models.pacing.label": "GPU Background Pacing",
+  "models.pacing.desc": "Adds brief, interruptible pauses between WebGPU background scans to reduce GPU fan spikes. Visible cards, cached videos, and Live Rule Sandbox stay fast.",
+  "models.pacing.balanced": "Balanced — Smooth browsing & quieter fans (Recommended)",
+  "models.pacing.quiet": "Quiet — Extra GPU cooldown for lowest fan noise",
+  "models.pacing.off": "Off — Maximum speed (unthrottled WebGPU)",
   "models.chooseModeTitle": "Choose Smart AI Mode",
   "models.installedSwitchHint": "Installed models switch locally without re-downloading",
   "models.cpuNoticeLead": "CPU-only device detected (WebGPU unavailable):",
@@ -343,7 +348,7 @@
   "logs.stats.cacheHitRate": "Cache Hit Rate",
   "logs.stats.avgLatency": "Avg Latency",
   "logs.diag.title": "Diagnostic Logging & Export",
-  "logs.diag.recording": "Recording · {count} events",
+  "logs.diag.recording": "Recording · {count} / {max} events",
   "logs.diag.paused": "Paused",
   "logs.diag.desc": "Records local AI model setup, WebGPU/WASM status, Pass 1/2 metadata & keyframe scoring, YouTube categories, caption/frame checks, DOM events, and errors locally on this device so you can export a structured troubleshooting bundle.",
   "logs.diag.toggleTitle": "Toggle local diagnostic logging",
@@ -401,5 +406,6 @@
   "logs.activity.colMatchedBy": "Matched by",
   "logs.activity.colScore": "Score",
   "logs.activity.extraRulesTitle": "{count} rules of this type matched this video",
-  "logs.activity.extraRulesMore": "+{count} more"
+  "logs.activity.extraRulesMore": "+{count} more",
+  "rules.editor.thresholdHint": "Lower % catches more related videos · Higher % requires closer matches (96%+ = exact words only)."
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useI18n } from '../../../shared/i18n/react';
 import { getSensitivityPresetKey, SENSITIVITY_PRESETS } from '../../../shared/types';
 import { UiIcon } from '../../shared/Icons';
@@ -13,7 +13,7 @@ export interface ThresholdPickerProps {
   advancedMode: boolean;
   compact?: boolean;
   ariaLabelPrefix: string;
-  onChange: (value: number) => void;
+  onChange: (value: number, isDragging?: boolean) => void;
   onCommit?: (value: number) => void;
 }
 
@@ -26,6 +26,7 @@ export function ThresholdPicker({
   onCommit,
 }: ThresholdPickerProps): React.JSX.Element {
   const { t } = useI18n();
+  const isPointerDraggingRef = useRef(false);
   const activePresetKey = getSensitivityPresetKey(threshold);
   const clampedSliderVal = Math.max(SLIDER_MIN, Math.min(SLIDER_MAX, threshold));
   const pct = Math.round(threshold * 100);
@@ -88,37 +89,55 @@ export function ThresholdPicker({
           step={SLIDER_STEP}
           value={clampedSliderVal}
           aria-label={t('threshold.sliderAria', { prefix: ariaLabelPrefix })}
+          onPointerDown={() => {
+            isPointerDraggingRef.current = true;
+          }}
+          onTouchStart={() => {
+            isPointerDraggingRef.current = true;
+          }}
           onChange={(e) => {
             const next = parseFloat(e.target.value);
             if (Number.isFinite(next)) {
-              onChange(next);
+              onChange(next, isPointerDraggingRef.current);
             }
           }}
           onPointerUp={(e) => {
+            isPointerDraggingRef.current = false;
+            const next = parseFloat((e.target as HTMLInputElement).value);
+            if (Number.isFinite(next)) {
+              onCommit?.(next);
+            }
+          }}
+          onPointerCancel={(e) => {
+            isPointerDraggingRef.current = false;
             const next = parseFloat((e.target as HTMLInputElement).value);
             if (Number.isFinite(next)) {
               onCommit?.(next);
             }
           }}
           onMouseUp={(e) => {
+            isPointerDraggingRef.current = false;
             const next = parseFloat((e.target as HTMLInputElement).value);
             if (Number.isFinite(next)) {
               onCommit?.(next);
             }
           }}
           onTouchEnd={(e) => {
+            isPointerDraggingRef.current = false;
             const next = parseFloat((e.target as HTMLInputElement).value);
             if (Number.isFinite(next)) {
               onCommit?.(next);
             }
           }}
           onKeyUp={(e) => {
+            isPointerDraggingRef.current = false;
             const next = parseFloat((e.target as HTMLInputElement).value);
             if (Number.isFinite(next)) {
               onCommit?.(next);
             }
           }}
           onBlur={(e) => {
+            isPointerDraggingRef.current = false;
             const next = parseFloat(e.target.value);
             if (Number.isFinite(next)) {
               onCommit?.(next);
@@ -126,6 +145,10 @@ export function ThresholdPicker({
           }}
         />
         <span className="threshold-value">{pct}%</span>
+      </div>
+      <div className="threshold-slider-hint" aria-hidden="true">
+        <span>{t('threshold.hintBroader')}</span>
+        <span>{t('threshold.hintStricter')}</span>
       </div>
     </div>
   );

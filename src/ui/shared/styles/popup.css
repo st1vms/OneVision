@@ -280,6 +280,18 @@ body:has(.popup-root) {
   flex-shrink: 0;
 }
 
+.popup-theme-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border-hover);
+  color: var(--text);
+}
+
+.popup-theme-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
 .popup-stats-section,
 .dash-stats-section {
   display: flex;
