@@ -7,6 +7,7 @@ import {
   sanitizeVideoDescription,
   sanitizeVideoTags,
 } from '../../shared/description-utils';
+import { mapPass2SecondaryWorkerPriority } from '../../shared/eval-priority';
 import { getVideoEmbedding, putVideoEmbedding } from '../../shared/idb';
 import type { SwToOffscreenMessage } from '../../shared/messages';
 import {
@@ -14,6 +15,7 @@ import {
   selectCaptionSemanticChunks,
 } from '../caption-parser';
 import { evaluateRulesHybrid } from '../scorer';
+import { resolveMultiFrameVisualPacingMs } from './gpu-pacing';
 import { ensureRuleEmbeddings } from './rule-embeddings';
 import {
   dataUrlToBlob,
@@ -21,7 +23,9 @@ import {
   formatDiagnosticRuleMatch,
   getTextCalibrationContext,
   getVisualDomainContext,
+  isVideoEvalBlockedByModelLoad,
   makeCardMatchKey,
+  noteEngineCompute,
   recordSettledRuleMatches,
   safeIdb,
   workerDiag,
@@ -29,7 +33,8 @@ import {
 } from './worker-state';
 
 export async function processVideoVisualJob(
-  message: Extract<SwToOffscreenMessage, { type: 'EVALUATE_VIDEO_VISUAL_JOB' }>
+  message: Extract<SwToOffscreenMessage, { type: 'EVALUATE_VIDEO_VISUAL_JOB' }>,
+  jobPriority?: number
 ): Promise<void> {
   const doneRuleSetHash = message.ruleSetHash || workerState.currentRuleSetHash;
   let didCompleteVisualEval = false;
@@ -131,9 +136,40 @@ export async function processVideoVisualJob(
         let newlyEncoded: Float32Array[] = [];
         if (framesToEncode.length > 0) {
           const blobs = await Promise.all(framesToEncode.map((f) => dataUrlToBlob(f)));
-          newlyEncoded = activeEngine.encodeImages
-            ? await activeEngine.encodeImages(blobs)
-            : await Promise.all(blobs.map((b) => activeEngine.encodeImage!(b)));
+          const resolvedPriority =
+            jobPriority ??
+            message.workerPriority ??
+            mapPass2SecondaryWorkerPriority(video.priority, false);
+          const interFrameMs = resolveMultiFrameVisualPacingMs({
+            mode: workerState.currentSettings.gpuPacingMode,
+            priority: resolvedPriority,
+            frameCount: blobs.length,
+            isWebGpuActive: activeEngine.backend === 'webgpu',
+          });
+          if (interFrameMs > 0 && activeEngine.encodeImage) {
+            for (let i = 0; i < blobs.length; i++) {
+              if (
+                isVideoEvalBlockedByModelLoad() ||
+                (message.ruleSetHash &&
+                  workerState.currentRuleSetHash &&
+                  message.ruleSetHash !== workerState.currentRuleSetHash) ||
+                (workerState.tabJobGeneration.get(tabId) ?? 0) !== startTabGen
+              ) {
+                return;
+              }
+              const vec = await activeEngine.encodeImage(blobs[i]);
+              noteEngineCompute('vision');
+              newlyEncoded.push(vec);
+              if (i + 1 < blobs.length) {
+                await workerState.pacingController.sleep(interFrameMs, resolvedPriority);
+              }
+            }
+          } else {
+            newlyEncoded = activeEngine.encodeImages
+              ? await activeEngine.encodeImages(blobs)
+              : await Promise.all(blobs.map((b) => activeEngine.encodeImage!(b)));
+            noteEngineCompute('vision');
+          }
         }
         const combinedVecs = [
           ...(reusePrimary && imageVec ? [imageVec] : []),
@@ -363,6 +399,7 @@ export async function processVideoCaptionsJob(
             semanticChunks.map((c) => c.text),
             'passage'
           );
+          noteEngineCompute('text');
           const valid = encoded.filter((v) => v && v.length > 0);
           if (valid.length > 0) {
             captionVecs = valid;

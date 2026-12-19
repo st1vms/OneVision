@@ -109,6 +109,7 @@ self.onmessage = (event: MessageEvent<WorkerInbound>) => {
       workerState.currentRules = msg.rules;
       workerState.currentRuleSetHash = msg.ruleSetHash || computeRuleSetHash(msg.rules);
       workerState.settledRuleIdsByCard.clear();
+      workerState.pacingController.wake();
       // Drop queued jobs belonging to the previous ruleSetHash or pre-update watch checks
       for (let i = workerState.jobQueue.length - 1; i >= 0; i--) {
         const queued = workerState.jobQueue[i].message;
@@ -133,8 +134,12 @@ self.onmessage = (event: MessageEvent<WorkerInbound>) => {
       const backendChanged =
         msg.settings.backendPreference !== workerState.currentSettings.backendPreference;
       const aiToggled = msg.settings.aiEnabled !== workerState.currentSettings.aiEnabled;
+      const pacingChanged = msg.settings.gpuPacingMode !== workerState.currentSettings.gpuPacingMode;
       workerState.currentSettings = msg.settings;
       workerDiag.setEnabled(workerState.currentSettings.diagnosticLoggingEnabled ?? true);
+      if (pacingChanged) {
+        workerState.pacingController.wake();
+      }
       if (packChanged || backendChanged || aiToggled) {
         if (workerState.currentSettings.aiEnabled) {
           workerState.isEngineInitializing = true;
@@ -247,6 +252,7 @@ self.onmessage = (event: MessageEvent<WorkerInbound>) => {
         (workerState.tabJobGeneration.get(msg.tabId) ?? 0) + 1
       );
       clearSettledMatchesForTab(msg.tabId);
+      workerState.pacingController.wake();
       for (let i = workerState.jobQueue.length - 1; i >= 0; i--) {
         if (workerState.jobQueue[i].tabId === msg.tabId) {
           workerState.jobQueue.splice(i, 1);

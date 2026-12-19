@@ -313,6 +313,10 @@ export const DASHBOARD_TAB_GUIDES: Record<DashboardTabKey, TabGuideSpec> = {
             label: 'Hardware & FPS (Advanced)',
             text: 'Auto prefers WebGPU when available, verifies WebGPU device readiness and text embedding accuracy at startup, and automatically falls back to CPU (WASM) if a GPU driver cannot initialize or produces inaccurate results. Lower Watch Frame Sampling FPS (e.g. 0.5 FPS) to save battery, or raise it (up to 2.0 FPS) for faster visual Watch pauses.',
           },
+          {
+            label: 'GPU Background Pacing',
+            text: 'Controls how WebGPU spaces out background and off-screen scans to prevent brief 100% GPU fan spikes. Balanced (default) keeps visible cards and Live Rule Sandbox at full speed while gently spacing thumbnail and off-screen bursts; Quiet adds extra cooldown between bursts for the lowest fan noise; Off runs WebGPU unthrottled. Cached videos, keyword matches, and CPU (WASM) mode are never delayed, and any background pause cancels immediately when you scroll.',
+          },
         ],
       },
       {

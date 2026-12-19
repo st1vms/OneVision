@@ -9,6 +9,7 @@ import { saveSettings } from '../../shared/storage';
 import type {
   CacheStats,
   ExtensionSettings,
+  GpuPacingMode,
   ModelPackId,
   ModelStatus,
 } from '../../shared/types';
@@ -436,6 +437,41 @@ export function ModelsView({
             <span className="switch-track" />
           </label>
         </div>
+
+        {settings.aiEnabled && (
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 10,
+              paddingTop: 10,
+              borderTop: '1px solid var(--border)',
+            }}
+          >
+            <div style={{ flex: '1 1 260px', minWidth: 0 }}>
+              <div style={{ fontWeight: 600, fontSize: 13 }}>{t('models.pacing.label')}</div>
+              <div className="muted" style={{ fontSize: 12 }}>
+                {t('models.pacing.desc')}
+              </div>
+            </div>
+            <select
+              className="select"
+              style={{ width: 'auto', minWidth: 260 }}
+              aria-label={t('models.pacing.label')}
+              value={settings.gpuPacingMode}
+              disabled={isDeleting}
+              onChange={(e) =>
+                void updateSetting({ gpuPacingMode: e.target.value as GpuPacingMode })
+              }
+            >
+              <option value="balanced">{t('models.pacing.balanced')}</option>
+              <option value="quiet">{t('models.pacing.quiet')}</option>
+              <option value="off">{t('models.pacing.off')}</option>
+            </select>
+          </div>
+        )}
       </div>
 
       <ModelPackSelector

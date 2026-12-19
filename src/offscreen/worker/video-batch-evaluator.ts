@@ -31,6 +31,7 @@ import {
   isVideoEvalBlockedByModelLoad,
   makeCardMatchKey,
   MAX_CHANNEL_EMBEDDINGS,
+  noteEngineCompute,
   recordSettledRuleMatches,
   safeIdb,
   workerDiag,
@@ -429,11 +430,11 @@ export async function processVideoJobBatch(
     try {
       const allEncodedDocs =
         docStrings.length > 0 ? await activeEngine.encodeText(docStrings, 'document') : [];
-      if (docStrings.length > 0) workerState.inferenceProgressCounter++;
+      if (docStrings.length > 0) noteEngineCompute('text');
 
       const allEncodedPassages =
         passageStrings.length > 0 ? await activeEngine.encodeText(passageStrings, 'passage') : [];
-      if (passageStrings.length > 0) workerState.inferenceProgressCounter++;
+      if (passageStrings.length > 0) noteEngineCompute('text');
 
       for (let i = 0; i < aiQueue.length; i++) {
         const item = aiQueue[i];
@@ -514,6 +515,7 @@ export async function processVideoJobBatch(
         const encodedVecs = activeEngine.encodeImages
           ? await activeEngine.encodeImages(blobs)
           : [await activeEngine.encodeImage!(blobs[0])];
+        noteEngineCompute('vision');
         const validVecs = encodedVecs.filter((v) => v && v.length > 0);
         if (validVecs.length > 0) {
           item.imageVec = validVecs[0];

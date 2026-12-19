@@ -17,6 +17,7 @@ import {
   getVisualDomainContext,
   MAX_LIVE_CAPTION_VEC_CACHE,
   MAX_WATCH_CAPTION_RESULTS_CACHE,
+  noteEngineCompute,
   safeIdb,
   workerDiag,
   workerState,
@@ -143,7 +144,7 @@ async function evaluateWatchSemanticSlice(
     if (uniqueTexts.length > 0) {
       try {
         const encoded = await activeEngine.encodeText(uniqueTexts, 'passage');
-        workerState.inferenceProgressCounter++;
+        noteEngineCompute('text');
         if (
           workerState.currentRuleSetHash !== opts.ruleSetHash ||
           (workerState.tabJobGeneration.get(opts.tabId) ?? 0) !== opts.tabGen ||
@@ -491,6 +492,7 @@ export async function processLiveCaptionJob(
       } else {
         try {
           [vec] = await eng.encodeText([text], 'passage');
+          noteEngineCompute('text');
           if (vec && vec.length > 0) {
             if (workerState.liveCaptionVecCache.size >= MAX_LIVE_CAPTION_VEC_CACHE) {
               const oldest = workerState.liveCaptionVecCache.keys().next().value;
@@ -606,6 +608,7 @@ export async function processWatchFrameJob(
     try {
       const blob = await dataUrlToBlob(frameBase64);
       frameVec = await workerState.engine.encodeImage(blob);
+      noteEngineCompute('vision');
     } catch (err) {
       workerDiag.log('eval', 'warn', 'watch_frame_encode_error', 'Watch video frame encode error', {
         videoId,

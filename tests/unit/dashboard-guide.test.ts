@@ -1128,6 +1128,26 @@ describe('Dashboard Right-Hand Guide & Tips Side Panel', () => {
     );
     expect(chromeMock.storage.local.set).toHaveBeenCalled();
 
+    // GPU Background Pacing selector is visible even when Advanced mode is off and defaults to Balanced
+    const pacingSelect = container.querySelector<HTMLSelectElement>(
+      'select[aria-label="GPU Background Pacing"]'
+    )!;
+    expect(pacingSelect).not.toBeNull();
+    expect(pacingSelect.value).toBe('balanced');
+    expect(guideText).toContain('GPU Background Pacing');
+
+    await act(async () => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLSelectElement.prototype,
+        'value'
+      )?.set;
+      setter?.call(pacingSelect, 'quiet');
+      pacingSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect((store[STORAGE_KEYS.SETTINGS] as ExtensionSettings).gpuPacingMode).toBe('quiet');
+
     // Every button on the Smart AI tab still has an inline decorative UiIcon SVG
     const buttons = [...container.querySelectorAll<HTMLButtonElement>('button')];
     for (const btn of buttons) {
