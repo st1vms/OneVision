@@ -249,6 +249,87 @@ function writeManifest(outDir, mode) {
   fs.writeFileSync(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
 }
 
+const REMOTE_CDN_FALLBACK_RE =
+  /`https:\/\/cdn\.jsdelivr\.net\/npm\/@huggingface\/transformers@\$\{[^}]+\}\/dist\/`/g;
+const FORBIDDEN_REMOTE_CDN_RE = /cdn\.jsdelivr\.net|unpkg\.com|esm\.sh/i;
+
+function stripRemoteCdnFallbackPlugin() {
+  return {
+    name: 'strip-remote-cdn-fallback',
+    transform(code, id) {
+      if (!/@huggingface[\\/]transformers/.test(id)) {
+        return null;
+      }
+      const next = code.replace(REMOTE_CDN_FALLBACK_RE, '""');
+      return next === code ? null : { code: next, map: null };
+    },
+    renderChunk(code) {
+      const next = code.replace(REMOTE_CDN_FALLBACK_RE, '""');
+      return next === code ? null : { code: next, map: null };
+    },
+  };
+}
+
+function excludeWebsiteCatalogsPlugin() {
+  return {
+    name: 'exclude-website-catalogs',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!id.replace(/\\/g, '/').endsWith('/src/shared/i18n/loader.ts')) {
+        return null;
+      }
+      const next = code
+        .replace(
+          "import enWebsite from './catalogs/en/website.json';",
+          'const enWebsite: Record<string, string> = {};'
+        )
+        .replace(
+          './catalogs/*/{common,popup,dashboard,guide,content,website}.json',
+          './catalogs/*/{common,popup,dashboard,guide,content}.json'
+        );
+      return next === code ? null : { code: next, map: null };
+    },
+  };
+}
+
+function walkFilesRecursive(dir) {
+  const results = [];
+  if (!fs.existsSync(dir)) return results;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkFilesRecursive(full));
+    } else if (entry.isFile()) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+function verifyExtensionOutput(outDir) {
+  for (const filePath of walkFilesRecursive(outDir)) {
+    if (!/\.(js|mjs|html)$/i.test(filePath)) continue;
+    const contents = fs.readFileSync(filePath, 'utf8');
+    const match = FORBIDDEN_REMOTE_CDN_RE.exec(contents);
+    if (match) {
+      throw new Error(
+        `[build] Forbidden remote CDN reference "${match[0]}" found in ${path.relative(ROOT, filePath)}`
+      );
+    }
+  }
+  const assetsDir = path.join(outDir, 'assets');
+  if (fs.existsSync(assetsDir)) {
+    const websiteChunks = fs
+      .readdirSync(assetsDir)
+      .filter((name) => /^website-.*\.js$/.test(name));
+    if (websiteChunks.length > 0) {
+      throw new Error(
+        `[build] Unexpected website locale chunk(s) in extension assets: ${websiteChunks.join(', ')}`
+      );
+    }
+  }
+}
+
 async function runBuild() {
   console.log(`[build] Starting ${modeArg.toUpperCase()} build -> ${path.relative(ROOT, OUT_DIR)}`);
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
@@ -263,7 +344,7 @@ async function runBuild() {
     configFile: false,
     root: SRC,
     base: '',
-    plugins: [react()],
+    plugins: [excludeWebsiteCatalogsPlugin(), react()],
     define: defineGlobals,
     build: {
       outDir: OUT_DIR,
@@ -308,6 +389,7 @@ async function runBuild() {
     configFile: false,
     root: ROOT,
     base: '',
+    plugins: [stripRemoteCdnFallbackPlugin()],
     define: defineGlobals,
     build: {
       outDir: OUT_DIR,
@@ -435,6 +517,7 @@ async function runBuild() {
     )
   );
 
+  verifyExtensionOutput(OUT_DIR);
   console.log(`[build] Completed ${modeArg.toUpperCase()} extension in ${path.relative(ROOT, OUT_DIR)}`);
 
   if (shouldZip) {
